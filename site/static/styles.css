@@ -8331,7 +8331,7 @@ html[data-theme="dark"] .fx-core > rect:not(.fx-halo) {
   background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
-  animation: hp-line 9s calc(var(--p) * 3s) infinite both;
+  animation: hp-line 9s calc(var(--p) * 3s - 9s) infinite both;
 }
 @keyframes hp-line {
   0% { transform: scaleX(0); opacity: 1; }
@@ -8344,20 +8344,20 @@ html[data-theme="dark"] .fx-core > rect:not(.fx-halo) {
   animation: hp-node 9s infinite;
 }
 .fx-wide .fx-node.is-out > rect:first-child {
-  animation-delay: 6s;
+  animation-delay: -3s;
 }
 .fx-wide .fx-lines path[id^="fxl"],
 .fx-wide .fx-lines path[id^="fxr"] {
   animation: hp-wire 9s infinite;
 }
 .fx-wide .fx-lines path[id^="fxr"] {
-  animation-delay: 6s;
+  animation-delay: -3s;
 }
 .fx-wide .fx-parts rect:nth-of-type(1) {
   animation: hp-part 9s infinite;
 }
 .fx-wide .fx-parts rect:nth-of-type(2) {
-  animation: hp-part 9s 3s infinite;
+  animation: hp-part 9s -6s infinite;
 }
 @keyframes hp-node {
   0%, 29% { stroke: var(--accent); stroke-width: 1.6; }
@@ -8379,3 +8379,4 @@ html[data-theme="dark"] .fx-core > rect:not(.fx-halo) {
     animation: none;
   }
 }
+
