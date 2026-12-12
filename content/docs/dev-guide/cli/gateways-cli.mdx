@@ -12,7 +12,7 @@ image: /img/mg-preview.png
 ---
 
 <Callout type="info" title="Not a separate entity type">
-  A gateway is a [device](/dev-guide/cli/devices-cli) with `attributes.is_gateway` set — there is
+  A gateway is a [device](/docs/dev-guide/cli/devices-cli) with `attributes.is_gateway` set — there is
   no separate gateway entity kind in Atom. Create or edit one with `devices create`/`devices
   update`; this `gateways` command only manages the *reachability relation* between a device and
   the gateway(s) it's reachable through (`cli/gateways.go`).

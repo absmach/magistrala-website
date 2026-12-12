@@ -14,8 +14,6 @@ A **Device Type** is a named, versioned declaration of what a class of device me
 
 Device Types are scoped to a single workspace — there is no shared or global catalogue across workspaces. Every new workspace starts with a small default catalogue (**Water Meter**, **Pressure Sensor**, **Energy Meter**, **Pump Controller**) that you can use as-is, edit, or ignore in favor of your own types.
 
-Device Types are available in both the Community and Enterprise editions.
-
 ![Device Types list](../../img/device-types/device-types-list.png)
 
 ## Create a Device Type
@@ -32,7 +30,7 @@ A Device Type requires:
 
 ## View and manage a Device Type
 
-Device Types are listed on the **Device Types** page, filterable by status. Click a row to open its detail page, which shows the type's **Key**, **Name**, **Description**, and **Status**, and links to its **Versions** (see [Device Attributes, Commands, and Versions](/user-guide/device-types/capabilities)).
+Device Types are listed on the **Device Types** page, filterable by status. Click a row to open its detail page, which shows the type's **Key**, **Name**, **Description**, and **Status**, and links to its **Versions** (see [Device Attributes, Commands, and Versions](/docs/user-guide/device-types/capabilities)).
 
 ![Device Type detail page](../../img/device-types/device-type-detail.png)
 
@@ -43,6 +41,3 @@ There is no delete operation for a Device Type — Atom, the underlying validati
 - **Active** – new devices can be bound to it.
 - **Deprecated** / **Disabled** – no new device can be bound to it, but devices already bound are unaffected and keep working exactly as before.
 
-## Community vs Enterprise
-
-Device Types have no edition-specific behavior today — the feature is identical in Community and Enterprise.

@@ -63,4 +63,4 @@ Create a version with `"status":"draft"` to stage it (define its schema) without
 magistrala-cli devicetypes <device_type_id> bind <device_id> [version_id] --token <token>
 ```
 
-Omitting `version_id` binds to the type's highest-numbered active version. This is the checked way to attach a device to a type — it refuses a type or version that is not active, unlike writing `device_type_id` directly through [`devices update`](/dev-guide/cli/devices-cli#update-a-device), which does not check that.
+Omitting `version_id` binds to the type's highest-numbered active version. This is the checked way to attach a device to a type — it refuses a type or version that is not active, unlike writing `device_type_id` directly through [`devices update`](/docs/dev-guide/cli/devices-cli#update-a-device), which does not check that.

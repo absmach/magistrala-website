@@ -7,12 +7,8 @@ keywords:
   - JSON Payload
   - Messages
   - SenML
-  - Enterprise Edition
 image: /img/mg-preview.png
-enterprise: true
 ---
-
-> **Message Views** is available on **Enterprise Edition** deployments only.
 
 Message Views let you save named, reusable table configurations for a channel's messages — filtered by subtopic and/or publisher, with a custom set of columns — instead of scrolling through one long, unfiltered table every time. Views are shown as tabs above the messages table, and for **JSON**-format messages, each view also gets a built-in **Payload** column with a read-only, syntax-highlighted JSON viewer.
 
@@ -20,12 +16,12 @@ Views are saved per channel: the set of tabs you see is scoped to whichever chan
 
 ## Prerequisites
 
-Messages only appear on the Messages page if a [Rule](/user-guide/rules-engine/overview) is set up to store them in Magistrala's internal database — see [Store Messages](/user-guide/rules-engine/overview#store-messages).
+Messages only appear on the Messages page if a [Rule](/docs/user-guide/rules-engine/overview) is set up to store them in Magistrala's internal database — see [Store Messages](/docs/user-guide/rules-engine/overview#store-messages).
 
 - For a **SenML** view, use the Rules Engine's **Internal DB** output node (or publish SenML directly via the built-in **Send Message** dialog).
-- For a **JSON** view, use the Rules Engine's **Internal DB (JSON)** output node — see [Store as JSON](/user-guide/rules-engine/overview#store-as-json) — or have your own device or service publish real JSON payloads to the channel.
+- For a **JSON** view, use the Rules Engine's **Internal DB (JSON)** output node — see [Store as JSON](/docs/user-guide/rules-engine/overview#store-as-json) — or have your own device or service publish real JSON payloads to the channel.
 
-Either way, a JSON-format view also needs a JSON-capable message writer deployed before anything persists — see [Running SenML and JSON Writers Together](/dev-guide/dev-tools/storage#running-senml-and-json-writers-together). A JSON-format view is still fully configurable without one; it just won't have anything to show until a writer is deployed and messages start arriving.
+Either way, a JSON-format view also needs a JSON-capable message writer deployed before anything persists — see [Running SenML and JSON Writers Together](/docs/dev-guide/dev-tools/storage#running-senml-and-json-writers-together). A JSON-format view is still fully configurable without one; it just won't have anything to show until a writer is deployed and messages start arriving.
 
 ## Accessing views
 

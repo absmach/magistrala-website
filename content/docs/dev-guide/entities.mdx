@@ -19,7 +19,7 @@ image: /img/mg-preview.png
   `Role`, `Group`, `Client`, `Channel`) owned by the old per-entity services no longer apply.
 </Callout>
 
-Magistrala organizes everything under a **Workspace** (an Atom `Tenant`). Within a workspace, most of what used to be separate entity types — Devices, Channels, Gateways — are now one generic, kind-discriminated **Entity** type. **Groups** remain a separate hierarchical structure for organizing entities. This page explains those shapes; see [Authorization](/dev-guide/authorization) for how access to them is controlled.
+Magistrala organizes everything under a **Workspace** (an Atom `Tenant`). Within a workspace, most of what used to be separate entity types — Devices, Channels, Gateways — are now one generic, kind-discriminated **Entity** type. **Groups** remain a separate hierarchical structure for organizing entities. This page explains those shapes; see [Authorization](/docs/dev-guide/authorization) for how access to them is controlled.
 
 ## Workspace (Atom `Tenant`)
 
@@ -43,7 +43,7 @@ type Tenant struct {
 - `Route` — a URL-safe slug used to address the tenant (successor to the old Domain `Alias`).
 - `Tags`, `Status`, `Attributes` (free-form JSON, replaces the old flat `Metadata` field), `CreatedBy`/`UpdatedBy`/`CreatedAt`/`UpdatedAt` — as before.
 
-The API/CLI for interacting with Workspaces is described in the [Workspaces CLI](/dev-guide/cli/workspaces-cli). There is no `workspaces` REST section in [API](./api) — workspace management goes through Atom's GraphQL API, which the CLI wraps; see the callout on that page.
+The API/CLI for interacting with Workspaces is described in the [Workspaces CLI](/docs/dev-guide/cli/workspaces-cli). There is no `workspaces` REST section in [API](./api) — workspace management goes through Atom's GraphQL API, which the CLI wraps; see the callout on that page.
 
 ## Entity — Devices, Channels, and Gateways
 
@@ -71,13 +71,13 @@ type Entity struct {
 
 - `Kind` replaces the old separate `Client`/`Channel` structs — `"device"` and `"channel"` are the two kinds the platform's own UI and CLI use today.
 - `ExternalID` is the successor to the old `Credentials.Identity` concept — an opaque, caller-assigned identifier (device serial/MAC/SKU), unique per tenant among live entities.
-- **A Gateway is not a third kind.** It's a device entity with `attributes.is_gateway = true` and an `attributes.gateways` list identifying which gateway(s) may publish/observe on its behalf. See the [Gateway Management](/user-guide/gateway-management/introduction) user guide for the reachability model this enables.
-- `DeviceTypeID`/`DeviceTypeVersionID` bind a device entity to a [Device Type](/user-guide/device-types/introduction) — a versioned schema Atom validates the entity's `Attributes` against on every write. Note the Go comment on this field is explicit that Atom's own internal name for this concept is "Profile," never exposed publicly because it collides with Bootstrap's unrelated Profile concept — always say **Device Type** in docs and UI copy.
+- **A Gateway is not a third kind.** It's a device entity with `attributes.is_gateway = true` and an `attributes.gateways` list identifying which gateway(s) may publish/observe on its behalf. See the [Gateway Management](/docs/user-guide/gateway-management/introduction) user guide for the reachability model this enables.
+- `DeviceTypeID`/`DeviceTypeVersionID` bind a device entity to a [Device Type](/docs/user-guide/device-types/introduction) — a versioned schema Atom validates the entity's `Attributes` against on every write. Note the Go comment on this field is explicit that Atom's own internal name for this concept is "Profile," never exposed publicly because it collides with Bootstrap's unrelated Profile concept — always say **Device Type** in docs and UI copy.
 - `Attributes` (`map[string]any`) replaces the old typed `Credentials`/`Metadata` fields — everything caller-defined about an entity, including secrets/credentials where applicable, lives here now.
 
 Secrets/credentials for publishing (what used to be `Client.Credentials.Secret`) are still issued per device and sent as `Authorization: Client <secret>` on the wire — the HTTP header keyword itself was not renamed even though the entity kind was.
 
-The API/CLI for interacting with Devices is in the [Devices CLI](/dev-guide/cli/devices-cli); Channels in the [Channels CLI](/dev-guide/cli/channels-cli); Gateways in the [Gateways CLI](/dev-guide/cli/gateways-cli); Device Types in the [Device Types CLI](/dev-guide/cli/devicetypes-cli).
+The API/CLI for interacting with Devices is in the [Devices CLI](/docs/dev-guide/cli/devices-cli); Channels in the [Channels CLI](/docs/dev-guide/cli/channels-cli); Gateways in the [Gateways CLI](/docs/dev-guide/cli/gateways-cli); Device Types in the [Device Types CLI](/docs/dev-guide/cli/devicetypes-cli).
 
 ## Group
 
@@ -97,13 +97,13 @@ type Group struct {
 }
 ```
 
-The role/access fields the old `Group` struct carried (`RoleID`, `RoleName`, `Actions`, `AccessType`, `AccessProvider*`) are gone from the type itself — access is now expressed separately via Atom's authorization primitives (`PermissionBlock`, `ActionAssignmentRule`, `DirectPolicy`/`GroupGrant`), covered in [Authorization](/dev-guide/authorization).
+The role/access fields the old `Group` struct carried (`RoleID`, `RoleName`, `Actions`, `AccessType`, `AccessProvider*`) are gone from the type itself — access is now expressed separately via Atom's authorization primitives (`PermissionBlock`, `ActionAssignmentRule`, `DirectPolicy`/`GroupGrant`), covered in [Authorization](/docs/dev-guide/authorization).
 
-The API/CLI for interacting with Groups is in the [Groups CLI](/dev-guide/cli/groups-cli).
+The API/CLI for interacting with Groups is in the [Groups CLI](/docs/dev-guide/cli/groups-cli).
 
 ## Users and roles
 
-There is no dedicated `User` Go struct owned by Magistrala anymore, and no `users` CLI command — user accounts, authentication, and role/permission assignment are owned entirely by Atom. See the [CLI Introduction](/dev-guide/cli/introduction-to-cli) for what's actually available from Magistrala's side (`login`, `authz check`), and [Authorization](/dev-guide/authorization) for the permission model.
+There is no dedicated `User` Go struct owned by Magistrala anymore, and no `users` CLI command — user accounts, authentication, and role/permission assignment are owned entirely by Atom. See the [CLI Introduction](/docs/dev-guide/cli/introduction-to-cli) for what's actually available from Magistrala's side (`login`, `authz check`), and [Authorization](/docs/dev-guide/authorization) for the permission model.
 
 ## Tags Filtering
 
@@ -187,4 +187,4 @@ Supported types are: `string`, `integer`, `double`, `boolean`, `json`, `location
 
 Entities provisioned via the API or CLI with raw (unwrapped) values — e.g. `{"myKey": "my value"}` — are accepted and displayed in the UI, but will not have type tracking or an `updatedAt` timestamp. To ensure full UI compatibility, use the wrapped format above.
 
-For complete details on metadata value types and the location/perimeter formats used by dashboard map widgets, see the [Metadata Management](/user-guide/metadata) user guide.
+For complete details on metadata value types and the location/perimeter formats used by dashboard map widgets, see the [Metadata Management](/docs/user-guide/metadata) user guide.

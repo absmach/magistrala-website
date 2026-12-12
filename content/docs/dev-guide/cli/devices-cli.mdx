@@ -11,7 +11,7 @@ keywords:
 image: /img/mg-preview.png
 ---
 
-Devices are Atom entities of kind `device` (`cli/devices.go`). This command replaces the older `clients` command — the CLI (and Atom's own entity kind) now call this concept "device," not "client." All commands require `--token` from [`login`](/dev-guide/cli/introduction-to-cli#authentication).
+Devices are Atom entities of kind `device` (`cli/devices.go`). This command replaces the older `clients` command — the CLI (and Atom's own entity kind) now call this concept "device," not "client." All commands require `--token` from [`login`](/docs/dev-guide/cli/introduction-to-cli#authentication).
 
 ### Create a device
 
@@ -23,7 +23,7 @@ magistrala-cli devices create <JSON_device> <workspace_id> --token <token>
 magistrala-cli devices create '{"name":"Temperature Sensor 1"}' 16a4ad70-a385-45c5-b50a-6d7e48d768d7 --token $TOKEN
 ```
 
-`<JSON_device>` accepts the same fields as [`update`](#update-a-device) below (`name`, `external_id`, `device_type_id`, `device_type_version_id`, `status`, `attributes`). Set `"attributes":{"is_gateway":true}` to create the device as a gateway — see [Gateways](/dev-guide/cli/gateways-cli).
+`<JSON_device>` accepts the same fields as [`update`](#update-a-device) below (`name`, `external_id`, `device_type_id`, `device_type_version_id`, `status`, `attributes`). Set `"attributes":{"is_gateway":true}` to create the device as a gateway — see [Gateways](/docs/dev-guide/cli/gateways-cli).
 
 ### List devices in a workspace
 
@@ -58,7 +58,7 @@ magistrala-cli devices <device_id> update <JSON_string> --token <token>
 magistrala-cli devices 8c6f6cf1-... update '{"name":"Temperature Sensor 1 (Lobby)"}' --token $TOKEN
 ```
 
-A device can be bound to a [Device Type](/dev-guide/cli/devicetypes-cli) via `device_type_id`/`device_type_version_id` — the checked way to do this is `devicetypes ... bind`, not this command directly, since `bind` refuses an inactive type/version.
+A device can be bound to a [Device Type](/docs/dev-guide/cli/devicetypes-cli) via `device_type_id`/`device_type_version_id` — the checked way to do this is `devicetypes ... bind`, not this command directly, since `bind` refuses an inactive type/version.
 
 ### Enable / disable a device
 

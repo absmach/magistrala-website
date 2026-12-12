@@ -14,7 +14,7 @@ image: /img/mg-preview.png
 
 Bootstrap lets a device fetch its own runtime configuration on first boot (or whenever it needs to recover), instead of having that configuration baked in or entered by hand. A device that only has bootstrap credentials — an **External ID** and **External key** — can call the Bootstrap service and receive back the configuration it needs to start talking to Magistrala.
 
-Bootstrap is separate from creating Devices and Channels directly: those are provisioned as usual through [Device Management](/user-guide/device-management/introduction), and Bootstrap stores its own enrollment record referencing them.
+Bootstrap is separate from creating Devices and Channels directly: those are provisioned as usual through [Device Management](/docs/user-guide/device-management/introduction), and Bootstrap stores its own enrollment record referencing them.
 
 Bootstrap appears in the sidebar under **Device Management**, alongside Devices, Gateways, and Device Types, at `/workspace/{workspaceId}/bootstraps`.
 
@@ -67,4 +67,4 @@ A Config's detail page includes a **Device provisioning and test** panel that ru
 
 ![Bootstrap Configuration detail page with the device provisioning and test panel and its bindings](../img/bootstrap/04-config-detail-full.png)
 
-For the full data model (Config/Profile/Binding slot/Binding snapshot) and the service-level API, including the device bootstrap protocol, see [the Bootstrap dev-guide page](/dev-guide/services/bootstrap).
+For the full data model (Config/Profile/Binding slot/Binding snapshot) and the service-level API, including the device bootstrap protocol, see [the Bootstrap dev-guide page](/docs/dev-guide/services/bootstrap).

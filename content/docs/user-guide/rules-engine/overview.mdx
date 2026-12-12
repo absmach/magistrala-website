@@ -347,7 +347,7 @@ To be able to store messages in the internal Magistrala DB, you need to create a
 
 #### Alarms
 
-An alarm output will enable you to be able to generate alarms in the case where a threshold has been exceeded. More information about this node is provided in the [Alarms](/user-guide/alarms) section.
+An alarm output will enable you to be able to generate alarms in the case where a threshold has been exceeded. More information about this node is provided in the [Alarms](/docs/user-guide/alarms) section.
 
 ![Alarm rule example](../../img/alarms/alarm-rule.png)
 
@@ -557,11 +557,11 @@ return logicFunction()
 
 Add an **Internal DB (JSON)** output node to the rule the same way you would an **Internal DB** (SenML) node — the two are independent and a rule can use both at once if you want the same result saved in both formats.
 
-Messages saved this way show up in the channel's [Message Views](/user-guide/message-views) as JSON-format views.
+Messages saved this way show up in the channel's [Message Views](/docs/user-guide/message-views) as JSON-format views.
 
 :::info
 
-A JSON-capable message writer must be deployed for these messages to actually persist — see [Running SenML and JSON Writers Together](/dev-guide/dev-tools/storage#running-senml-and-json-writers-together). Without it, the rule will run successfully but the message won't be saved.
+A JSON-capable message writer must be deployed for these messages to actually persist — see [Running SenML and JSON Writers Together](/docs/dev-guide/dev-tools/storage#running-senml-and-json-writers-together). Without it, the rule will run successfully but the message won't be saved.
 
 :::
 

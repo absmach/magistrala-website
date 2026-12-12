@@ -10,7 +10,7 @@ keywords:
 image: /img/mg-preview.png
 ---
 
-`authz check` asks Atom whether a subject can perform an action, using the same permission evaluation the platform applies on every request (see [Architecture § Identity & Access Control](/dev-guide/architecture#identity--access-control)). It's useful for debugging "why can't this user/device do X" without reproducing the request that triggers the check.
+`authz check` asks Atom whether a subject can perform an action, using the same permission evaluation the platform applies on every request (see [Architecture § Identity & Access Control](/docs/dev-guide/architecture#identity--access-control)). It's useful for debugging "why can't this user/device do X" without reproducing the request that triggers the check.
 
 ```bash
 magistrala-cli authz check <subject_id> <action> [--object-kind <kind>] [--object-id <id>] [--resource-id <id>] [--context <json>] --token <token>

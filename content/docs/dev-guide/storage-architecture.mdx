@@ -197,7 +197,7 @@ LIMIT 100;
 
 TimescaleDB's planner first uses chunk pruning to narrow the scan to the relevant time chunks, then applies the attribute filters against the hypertable's indexes. Message rows reference entities by identifier (`channel`, `publisher`) rather than by foreign key — the time-series store and the identity store (Atom's PostgreSQL) are deliberately separate services. Mapping those identifiers back to human-readable metadata (device names, workspace, location) is resolved at the application layer through Atom, keeping the high-write message path decoupled from the control plane.
 
-The fixed `messages` hypertable above is SenML-only. Arbitrary JSON payloads don't fit that flat, typed schema, so `timescale-writer` stores them differently: instead of one shared table, it creates a table on demand for each distinct message *format* (a name derived from the message's subtopic, not a fixed schema), with a single `payload JSONB` column holding the whole object. See [Running SenML and JSON Writers Together](/dev-guide/dev-tools/storage#running-senml-and-json-writers-together) for how this is configured and deployed.
+The fixed `messages` hypertable above is SenML-only. Arbitrary JSON payloads don't fit that flat, typed schema, so `timescale-writer` stores them differently: instead of one shared table, it creates a table on demand for each distinct message *format* (a name derived from the message's subtopic, not a fixed schema), with a single `payload JSONB` column holding the whole object. See [Running SenML and JSON Writers Together](/docs/dev-guide/dev-tools/storage#running-senml-and-json-writers-together) for how this is configured and deployed.
 
 ---
 
@@ -323,11 +323,9 @@ The broker provisions two durable streams that matter for storage. Their binding
 
 Writers consume **`writers`**, not `m`. Nothing publishes into `writers` on its own: Magistrala's built-in producer is the Rules Engine, whose `save_senml` and `save_json` outputs republish a matched message for storage. Persistence is therefore *selective* — a message is stored because a rule chose it, not because it was published.
 
-<Callout type="info" title="Community Edition">
-  Community Edition includes a Rules Engine build limited to one rule per deployment. That rule can
-  use `save_senml` or `save_json` and feeds the same `writers` stream as Enterprise Edition. The
-  Enterprise Edition build removes the rule-count limit. In either edition, writers can start,
-  connect and report healthy while persisting nothing when no matching storage rule exists.
+<Callout type="info" title="No rule, no storage">
+  Writers can start, connect and report healthy while persisting nothing when no matching
+  storage rule exists.
 </Callout>
 
 Pointing a writer directly at the `m` stream would make it store all channel traffic without a rule. It is **not supported today**: a writer's stream name and topic prefix are fixed when the service is built, and a message delivered out of `m` fails the writer's topic parsing, which expects the `writers/` prefix. Setting `topics` in the writer's `config.toml` does not achieve it either — that field filters *within* the stream the writer is already bound to, so it cannot move the writer to a different one.

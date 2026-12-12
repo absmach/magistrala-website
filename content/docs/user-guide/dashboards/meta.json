@@ -1,6 +1,5 @@
 {
   "title": "Dashboards",
-  "enterprise": true,
   "pages": [
     "introduction",
     "dashboards",

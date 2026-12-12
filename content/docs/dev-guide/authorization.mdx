@@ -1,6 +1,6 @@
 ---
 title: Authorization
-description: Magistrala's authorization model — Atom's Permission Blocks, Roles, and Direct Policies, and how Magistrala services (including Enterprise ones) check access against Atom.
+description: Magistrala's authorization model — Atom's Permission Blocks, Roles, and Direct Policies, and how Magistrala services check access against Atom.
 keywords:
   - Authorization
   - RBAC
@@ -16,7 +16,7 @@ image: /img/mg-preview.png
 <Callout type="warn" title="SpiceDB is gone — authorization now runs through Atom">
   No SpiceDB container exists in `docker-compose.yaml`, and the old per-entity relations/permissions
   schema and REST role management API (`/<entity_type>/<entity_id>/roles`) no longer apply.
-  Authorization is now owned entirely by **Atom** — see [Overview](/dev-guide/entities) for its
+  Authorization is now owned entirely by **Atom** — see [Overview](/docs/dev-guide/entities) for its
   entity model.
 </Callout>
 
@@ -82,7 +82,7 @@ type PermissionBlock struct {
 
 ## How Magistrala services check authorization
 
-Every service that needs an authorization decision — including the Enterprise `alarms`, `reports`, and `re` (Rules Engine) services — asks Atom the same shape of question Magistrala's own Go types describe:
+Every service that needs an authorization decision — including the `alarms`, `reports`, and `re` (Rules Engine) services — asks Atom the same shape of question Magistrala's own Go types describe:
 
 ```go
 type AuthzRequest struct {
@@ -100,13 +100,13 @@ type AuthzResponse struct {
 }
 ```
 
-The Enterprise services observed use `ObjectKind = "resource"` with a namespaced `ObjectType` like `resource:rule` — consistent with Atom's generic object-kind model above, not a bespoke per-service schema. The publicly-runnable equivalent is the CLI:
+The `alarms`, `reports`, and `re` services use `ObjectKind = "resource"` with a namespaced `ObjectType` like `resource:rule` — consistent with Atom's generic object-kind model above, not a bespoke per-service schema. The equivalent check from the command line is:
 
 ```bash
 magistrala-cli authz check <subject_id> <action> --object-kind <kind> --object-id <id> --token <token>
 ```
 
-(see the [Authz CLI](/dev-guide/cli/authz-cli) — the only authorization-related CLI command; there is no CLI for managing Roles/Permission Blocks/Direct Policies themselves, which are administered through Atom directly.)
+(see the [Authz CLI](/docs/dev-guide/cli/authz-cli) — the only authorization-related CLI command; there is no CLI for managing Roles/Permission Blocks/Direct Policies themselves, which are administered through Atom directly.)
 
 <Callout type="info">
   Atom's action set is tenant-configurable rather than a fixed compiled schema the way SpiceDB's

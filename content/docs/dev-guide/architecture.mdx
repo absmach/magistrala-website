@@ -32,15 +32,15 @@ The **FluxMQ auth bridge** sits between FluxMQ and Atom. It handles the broker's
 ## Application & Data Services
 
 - **UX layer** — the Magistrala UI and its UI backend, served through NGINX and authorized against Atom. Handles console aggregation, images, and metadata.
-- **Rules Engine** (Enterprise Edition) — consumes the `m` stream, applies rules to process, transform, and route messages, and emits the results back onto the `writers` and `alarms` streams.
-- **Alarms** (Enterprise Edition) — an event consumer and API that turns rule-triggered events into alarm lifecycle records, authorized against Atom.
-- **Reports** (Enterprise Edition) — schedules queries against message history through the Timescale Reader and renders them to PDF via Gotenberg, then emails them out.
+- **Rules Engine** — consumes the `m` stream, applies rules to process, transform, and route messages, and emits the results back onto the `writers` and `alarms` streams.
+- **Alarms** — an event consumer and API that turns rule-triggered events into alarm lifecycle records, authorized against Atom.
+- **Reports** — schedules queries against message history through the Timescale Reader and renders them to PDF via Gotenberg, then emails them out.
 - **Timescale Writer** — a durable stream consumer that stores normalized messages in TimescaleDB.
 - **Timescale Reader** — an HTTP and gRPC query API over the same data, used by the UI backend, Rules Engine, and Reports, and authorized against Atom.
 
 ## Persistence
 
-Each service that needs durable storage owns its own PostgreSQL database — Rules DB, Alarms DB, Reports DB — while the UX layer's data (console state, images, metadata) lives in its own PostgreSQL- and SeaweedFS-backed store. Messages themselves land in a shared TimescaleDB, written by the Timescale Writer and served to readers through the Timescale Reader. See [Storage Architecture](/dev-guide/storage-architecture) for the full breakdown of what lives where and why.
+Each service that needs durable storage owns its own PostgreSQL database — Rules DB, Alarms DB, Reports DB — while the UX layer's data (console state, images, metadata) lives in its own PostgreSQL- and SeaweedFS-backed store. Messages themselves land in a shared TimescaleDB, written by the Timescale Writer and served to readers through the Timescale Reader. See [Storage Architecture](/docs/dev-guide/storage-architecture) for the full breakdown of what lives where and why.
 
 ## Observability
 
@@ -70,7 +70,7 @@ Magistrala keeps its own product concepts — **workspace**, **user**, **device*
 
 ## Identity & Access Control
 
-Atom access control is built from **actions** (single permission verbs like `read`, `write`, `delete`, `role.manage`, `policy.manage`, `publish`, `subscribe`), **permission blocks** (where those actions apply — for example, read and publish on all channels in workspace `w1`), and **roles** (a named bundle of permission blocks assigned to a user). A user holding the `tenant-admin` role on a workspace can typically manage every device, channel, group, rule, alarm, and report inside it; narrower, object-scoped roles — such as a reader role on a single channel — restrict that further. See [Storage Architecture § Authorization](/dev-guide/storage-architecture#authorization) for how a permission check is evaluated on the message path.
+Atom access control is built from **actions** (single permission verbs like `read`, `write`, `delete`, `role.manage`, `policy.manage`, `publish`, `subscribe`), **permission blocks** (where those actions apply — for example, read and publish on all channels in workspace `w1`), and **roles** (a named bundle of permission blocks assigned to a user). A user holding the `tenant-admin` role on a workspace can typically manage every device, channel, group, rule, alarm, and report inside it; narrower, object-scoped roles — such as a reader role on a single channel — restrict that further. See [Storage Architecture § Authorization](/docs/dev-guide/storage-architecture#authorization) for how a permission check is evaluated on the message path.
 
 ## Messaging
 

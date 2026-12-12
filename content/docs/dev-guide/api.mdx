@@ -22,13 +22,13 @@ The **Workspaces**, **Devices**, **Channels**, **Groups**, and **Users** section
 
 ## Users
 
-A **User** is an Atom `Entity` of kind `human` — the same generic entity type documented in [Devices](#devices), with the same `createEntity`/`entity`/`entities`/`updateEntity`/`enableEntity`/`disableEntity`/`deleteEntity` mutations and queries, also wrapped by the [Users CLI](/dev-guide/cli/users-cli). This section only covers what's specific to human users: signing up, logging in, and password/session management (`src/graphql/auth.rs`, `src/graphql/credentials.rs`).
+A **User** is an Atom `Entity` of kind `human` — the same generic entity type documented in [Devices](#devices), with the same `createEntity`/`entity`/`entities`/`updateEntity`/`enableEntity`/`disableEntity`/`deleteEntity` mutations and queries, also wrapped by the [Users CLI](/docs/dev-guide/cli/users-cli). This section only covers what's specific to human users: signing up, logging in, and password/session management (`src/graphql/auth.rs`, `src/graphql/credentials.rs`).
 
 <Callout type="info">
   Sign up, log in, log out, and session refresh below are GraphQL-only, or reachable through
   `magistrala-ui`'s sign-up/login pages — they're unauthenticated or session-scoped operations, not
   entity management. Create/Get/Update/Enable/Disable/Delete User and Set/Change Password all have
-  a CLI equivalent — see the [Users CLI](/dev-guide/cli/users-cli).
+  a CLI equivalent — see the [Users CLI](/docs/dev-guide/cli/users-cli).
 </Callout>
 
 Same connection details as the rest of this API reference: `POST http://localhost:8080/graphql`, `Content-Type: application/json`, body `{"query": "...", "variables": {...}}`. Login/signup requests need no `Authorization` header (they establish one); everything else needs `Authorization: Bearer <user_token>`.
@@ -194,7 +194,7 @@ Returns `true` on success. Despite the name, `createPassword` also handles chang
 
 ### Personal Access Tokens
 
-Covered in depth in the [Personal Access Tokens](/user-guide/pats) user guide and backed by the same `credentials.rs` mutations (`createAccessToken`, `replaceAccessTokenPermissions`, `revokeAccessToken`) and the `accessTokens`/`credentials` queries — not duplicated here.
+Covered in depth in the [Personal Access Tokens](/docs/user-guide/pats) user guide and backed by the same `credentials.rs` mutations (`createAccessToken`, `replaceAccessTokenPermissions`, `revokeAccessToken`) and the `accessTokens`/`credentials` queries — not duplicated here.
 
 ## Workspaces
 
@@ -204,7 +204,7 @@ Workspaces are managed through **Atom's GraphQL API**, not a REST service — th
 
 GraphQL endpoint:
 
-- `http://localhost:8080/graphql` (Atom's default port; the base URL is configured via the `ATOM_URL` environment variable — see [Getting Started](/dev-guide/getting-started))
+- `http://localhost:8080/graphql` (Atom's default port; the base URL is configured via the `ATOM_URL` environment variable — see [Getting Started](/docs/dev-guide/getting-started))
 
 ### Create Workspace
 
@@ -251,7 +251,7 @@ Expected response:
 > **Notes**:
 >
 > - `name` is required; `alias` (the route/slug used to address the tenant, successor to the old Domain `alias`) is optional but must be unique when set.
-> - `attributes` is a free-form JSON object (successor to the old flat `metadata` field) — see [Entities' Attributes / Metadata](/dev-guide/entities#attributes--metadata).
+> - `attributes` is a free-form JSON object (successor to the old flat `metadata` field) — see [Entities' Attributes / Metadata](/docs/dev-guide/entities#attributes--metadata).
 > - Creating a workspace also seeds its default Device Types.
 
 ### Get Workspace
@@ -374,9 +374,9 @@ EOF
 
 ## Devices
 
-A **Device** is an Atom `Entity` of kind `device` — the same generic entity type used for Gateways and Device Types' bindings (a **Gateway** is just a Device with `attributes.is_gateway` set; see [Gateway Management](/user-guide/gateway-management/introduction)). Users and other principals are entities too, of kind `human` — see [Users](#users).
+A **Device** is an Atom `Entity` of kind `device` — the same generic entity type used for Gateways and Device Types' bindings (a **Gateway** is just a Device with `attributes.is_gateway` set; see [Gateway Management](/docs/user-guide/gateway-management/introduction)). Users and other principals are entities too, of kind `human` — see [Users](#users).
 
-Like Workspaces, Devices are managed through **Atom's GraphQL API**: `POST http://localhost:8080/graphql`, `Authorization: Bearer <token>`, `Content-Type: application/json`, body `{"query": "...", "variables": {...}}`. Field/argument names below match Atom's schema (`src/graphql/entities.rs`, `src/graphql/types/mod.rs`) and the [Devices CLI](/dev-guide/cli/devices-cli), which uses the friendlier aliases `device_type_id`/`device_type_version_id` for GraphQL's `profileId`/`profileVersionId`.
+Like Workspaces, Devices are managed through **Atom's GraphQL API**: `POST http://localhost:8080/graphql`, `Authorization: Bearer <token>`, `Content-Type: application/json`, body `{"query": "...", "variables": {...}}`. Field/argument names below match Atom's schema (`src/graphql/entities.rs`, `src/graphql/types/mod.rs`) and the [Devices CLI](/docs/dev-guide/cli/devices-cli), which uses the friendlier aliases `device_type_id`/`device_type_version_id` for GraphQL's `profileId`/`profileVersionId`.
 
 ### Create Device
 
@@ -426,7 +426,7 @@ Expected response:
 >
 > - `externalId` (identifier assigned outside Atom — serial number, MAC, SKU) is opaque, case-sensitive, trimmed, and must be unique per workspace among live entities. It replaces the old Client "external ID" concept 1:1.
 > - To create a **Gateway**, set `attributes: { "is_gateway": true }` — there is no separate Gateway create mutation.
-> - To bind a **Device Type**, pass `profileId` (and optionally `profileVersionId`); see [Device Type Management](/user-guide/device-types/introduction).
+> - To bind a **Device Type**, pass `profileId` (and optionally `profileVersionId`); see [Device Type Management](/docs/user-guide/device-types/introduction).
 > - There is no bulk/batch create mutation in Atom's GraphQL API. Each device must be created with its own `createEntity` call — the old REST API's bulk-create endpoints have no current equivalent.
 
 ### Get Device
@@ -615,7 +615,7 @@ Connection: keep-alive
 
 ### Read Messages
 
-Reads messages from database for a given channel, via the `timescale-reader`/`postgres-reader` HTTP API (see [Storage Architecture § Message Storage Backends](/dev-guide/storage-architecture#message-storage-backends)).
+Reads messages from database for a given channel, via the `timescale-reader`/`postgres-reader` HTTP API (see [Storage Architecture § Message Storage Backends](/docs/dev-guide/storage-architecture#message-storage-backends)).
 
 ```bash
 curl -sSiX GET http://localhost:{service_port}/{workspace_id}/channels/{channel_id}/messages?[offset={offset}]&[limit={limit}] \
@@ -680,7 +680,7 @@ Content-Length: 660
 
 A **Channel** is an Atom `Resource` of kind `channel` — messaging endpoints that Devices publish to and subscribe through (see [Messages](#messages) below for the actual publish/subscribe protocol traffic, which is unrelated to Atom).
 
-Like Workspaces and Devices, Channels are managed through **Atom's GraphQL API**: `POST http://localhost:8080/graphql`, `Authorization: Bearer <token>`, `Content-Type: application/json`, body `{"query": "...", "variables": {...}}`. Field/argument names below match Atom's schema (`src/graphql/resources.rs`, `src/graphql/types/mod.rs`) and the [Channels CLI](/dev-guide/cli/channels-cli).
+Like Workspaces and Devices, Channels are managed through **Atom's GraphQL API**: `POST http://localhost:8080/graphql`, `Authorization: Bearer <token>`, `Content-Type: application/json`, body `{"query": "...", "variables": {...}}`. Field/argument names below match Atom's schema (`src/graphql/resources.rs`, `src/graphql/types/mod.rs`) and the [Channels CLI](/docs/dev-guide/cli/channels-cli).
 
 ### Create Channel
 
@@ -797,7 +797,7 @@ Platform-admin-only `restoreResource(id: ID!): Boolean` and `purgeResource(id: I
   Publish/subscribe access is now purely an **authorization grant**: create a Permission Block
   scoped to the channel object (`createPermissionBlock`, action `publish` and/or `subscribe`),
   then attach it to the device via `createDirectPolicy` (or via a Role, for a reusable grant
-  across many devices) — see [Authorization](/dev-guide/authorization) for the full Permission
+  across many devices) — see [Authorization](/docs/dev-guide/authorization) for the full Permission
   Block / Role / Direct Policy model.
 </Callout>
 
@@ -809,7 +809,7 @@ Platform-admin-only `restoreResource(id: ID!): Boolean` and `purgeResource(id: I
 
 A **Group** is Atom's hierarchical structure for organizing entities — either an **object group** (grouping Devices/Channels) or a **principal group** (grouping Users, for use as a policy subject). The two are stored separately (`group_type` distinguishes them), but share the same query/lifecycle mutations.
 
-Like the rest of this page, Groups are managed through **Atom's GraphQL API**: `POST http://localhost:8080/graphql`, `Authorization: Bearer <token>`, `Content-Type: application/json`, body `{"query": "...", "variables": {...}}`. Field/argument names below match Atom's schema (`src/graphql/groups.rs`, `src/graphql/types/mod.rs`) and the [Groups CLI](/dev-guide/cli/groups-cli).
+Like the rest of this page, Groups are managed through **Atom's GraphQL API**: `POST http://localhost:8080/graphql`, `Authorization: Bearer <token>`, `Content-Type: application/json`, body `{"query": "...", "variables": {...}}`. Field/argument names below match Atom's schema (`src/graphql/groups.rs`, `src/graphql/types/mod.rs`) and the [Groups CLI](/docs/dev-guide/cli/groups-cli).
 
 ### Create Group
 
@@ -937,6 +937,6 @@ EOF
   manage membership in **object** groups — membership is many-to-many, so adding twice is a
   no-op, not an error. The old REST API's group-membership grant also carried explicit **actions**
   (`g_list`, `c_list`, etc.) alongside the assignment; that's now a separate concern — see
-  [Authorization](/dev-guide/authorization)'s Roles/Permission Blocks, not part of group
+  [Authorization](/docs/dev-guide/authorization)'s Roles/Permission Blocks, not part of group
   membership itself.
 </Callout>

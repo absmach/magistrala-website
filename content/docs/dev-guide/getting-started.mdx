@@ -30,11 +30,14 @@ To spin up Magistrala, run the following commands:
 ```bash
 git clone https://github.com/absmach/magistrala.git
 cd magistrala
-export MG_UI_DOCKER_ACCEPT_EULA=yes
-make run_stable args=-d
+make run_latest args=-d
 ```
 
-Once the services are running, open [http://localhost:3000](http://localhost:3000) in your browser to view the UI. This is the Magistrala web-based platform, where you can manage clients, channels, messages, and view system activity in real time.
+You need Git, GNU Make, OpenSSL, and Docker with the Compose plugin. The first run generates certificates and secrets, then pulls the images.
+
+Once the services are running, open [http://localhost:3000](http://localhost:3000) in your browser and sign in as `admin` with password `12345678`. These defaults are for local evaluation: change the passwords and secrets in `docker/.env` before exposing a deployment to a network. Stop the stack with `make run_latest down`.
+
+This is the Magistrala web UI, where you can manage clients, channels, messages, and view system activity in real time.
 
 > This runs Magistrala with the UI using prebuilt Docker images.
 <br/>
@@ -171,20 +174,6 @@ Commands `make dockers` and `make dockers_dev` are similar. The main difference 
 
 ### Step 4 – Run Magistrala
 
-To run Magistrala with its UI components, you must accept the [Absmach End User License Agreement (EULA)](https://github.com/absmach/eula).
-
-This EULA applies **only to the Magistrala UI services**.
-
-**The Magistrala core remains free and open-source, licensed under the Apache 2.0 License.**
-
-> This step is optional and only required if you want to use the UI services.
-<br/>
-To accept the UI EULA, set the following environment variable:
-
-```bash
-export MG_UI_DOCKER_ACCEPT_EULA=yes
-```
-
 Once everything is installed and built, execute the following command from the project root:
 
 ```bash
@@ -199,18 +188,15 @@ make run_latest args=-d
 
 ### Quick summary
 
-Assuming all required tools are installed and the necessary ports are available, you can run Magistrala with just four commands:
+Assuming all required tools are installed and the necessary ports are available, you can run Magistrala with just three commands:
 
 ```bash
 git clone https://github.com/absmach/magistrala.git
 cd magistrala
-export MG_UI_DOCKER_ACCEPT_EULA=yes
 make run_latest args=-d
 ```
 
 Go to [http://localhost:3000](http://localhost:3000) to start using UI.
-
-(Corrected from a bare `make run`, which is not a target in the current `Makefile` — verified `run_latest`, `run_latest_ci`, `run_stable`, `run_live`, `run_tls`, `run_addons`, and `rundev` all exist; there is no plain `run`.)
 
 ### Suggested workflow
 
@@ -287,9 +273,9 @@ Build `magistrala-cli` by following the [CLI guide][cli].
 <Callout type="warn" title="This command no longer exists">
   `magistrala-cli provision test` and the example output below are from the pre-Atom CLI. There is
   no `provision` command in the current CLI. To provision a workspace with devices and channels
-  today, use [`workspaces create`](/dev-guide/cli/workspaces-cli),
-  [`devices create`](/dev-guide/cli/devices-cli), and [`channels
-  create`](/dev-guide/cli/channels-cli) directly.
+  today, use [`workspaces create`](/docs/dev-guide/cli/workspaces-cli),
+  [`devices create`](/docs/dev-guide/cli/devices-cli), and [`channels
+  create`](/docs/dev-guide/cli/channels-cli) directly.
 </Callout>
 
 Output of the old command followed this pattern (kept for historical reference only):
@@ -393,7 +379,7 @@ With Magistrala running, you can now send messages.
 <Callout type="warn" title="This command no longer exists">
   There is no `messages` command in the current CLI. Send messages over the platform's protocol
   adapters (HTTP, MQTT, CoAP, WebSocket) directly instead — see [Architecture § Who
-  Connects](/dev-guide/architecture#who-connects). The example below is kept for historical
+  Connects](/docs/dev-guide/architecture#who-connects). The example below is kept for historical
   reference only.
 </Callout>
 
@@ -472,7 +458,7 @@ GOOS=linux GOARCH=arm GOARM=7 make
 <Callout type="warn" title="FluxMQ is now the default message broker">
   This section describes the previous NATS-based local dev setup. **FluxMQ** is now Magistrala's
   default message broker; NATS remains available only as a build-time alternative. See
-  [Architecture](/dev-guide/architecture) for the current model. The content below is kept for
+  [Architecture](/docs/dev-guide/architecture) for the current model. The content below is kept for
   historical reference only.
 </Callout>
 
@@ -567,7 +553,7 @@ With Magistrala installed and running, you can now explore its messaging capabil
 
 <Callout type="warn" title="This section describes a service that no longer exists">
   There is no SpiceDB deployment. Authorization is now provided by Atom — see
-  [Architecture § Identity & Access Control](/dev-guide/architecture#identity--access-control).
+  [Architecture § Identity & Access Control](/docs/dev-guide/architecture#identity--access-control).
   The SpiceDB schema workflow below is kept for historical reference only.
 </Callout>
 

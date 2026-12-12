@@ -12,7 +12,6 @@ keywords:
   - Magistrala
   - Slack
 image: /img/mg-preview.png
-enterprise: true
 ---
 
 The **Rules Engine** in Magistrala provides powerful, flexible message processing via scriptable rules. Each rule can consume real-time input, run on a schedule, and forward results to multiple output targets including channels, alarms, emails, databases, and more.
@@ -22,7 +21,7 @@ The **Rules Engine** in Magistrala provides powerful, flexible message processin
 1. **Scriptable logic** - Use Lua or Go to define message execution behavior.
 2. **Flexible execution** - Rules can be triggered from input messages, schedules or both.
 3. **Pluggable outputs** - Built-in support for alarms, channels, email, Postgres, and SenML/JSON internal-DB writers.
-4. **Secure, scoped execution** - Using workspace-level isolation and bearer token authorization. See [Authorization](/dev-guide/authorization) for details on the roles and permission model.
+4. **Secure, scoped execution** - Using workspace-level isolation and bearer token authorization. See [Authorization](/docs/dev-guide/authorization) for details on the roles and permission model.
 5. **Disabled rules** - Rules can be disabled individually to prevent further executions. They can also be enabled to re-start their executions.
 
 ## Architecture
@@ -64,7 +63,7 @@ The Magistrala Rules Engine is designed for **real-time** and **scheduled messag
 - _Email_ - Send notifications to configured recipients.
 - _Slack_ - Send notifications to configured slack channel.
 
-> **Note:** Access to each operation is governed by workspace-level roles. Refer to [Authorization](/dev-guide/authorization) for details on which permissions are required.
+> **Note:** Access to each operation is governed by workspace-level roles. Refer to [Authorization](/docs/dev-guide/authorization) for details on which permissions are required.
 
 ### Broker Acknowledgment and Delivery
 
@@ -329,7 +328,7 @@ type JSON struct {
 }
 ```
 
-Unlike `save_senml`, this output does not validate the logic's result as SenML - any JSON-marshalable value is stored as-is. The message's stored `subtopic` is suffixed with `json` so it lands in a table by that name, matching what a [Message View](/user-guide/message-views) in JSON format queries for. It requires a JSON-capable writer to be deployed - see [Running SenML and JSON Writers Together](/dev-guide/dev-tools/storage#running-senml-and-json-writers-together).
+Unlike `save_senml`, this output does not validate the logic's result as SenML - any JSON-marshalable value is stored as-is. The message's stored `subtopic` is suffixed with `json` so it lands in a table by that name, matching what a [Message View](/docs/user-guide/message-views) in JSON format queries for. It requires a JSON-capable writer to be deployed - see [Running SenML and JSON Writers Together](/docs/dev-guide/dev-tools/storage#running-senml-and-json-writers-together).
 
 #### save_remote_pg
 

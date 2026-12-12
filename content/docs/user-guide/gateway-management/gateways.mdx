@@ -18,7 +18,7 @@ A Gateway also cannot relay through another Gateway — gateways do not chain. A
 
 ## Creating a Gateway
 
-A Gateway is created the same way as any [Device](/user-guide/device-management/introduction), with **Gateway mode** turned on.
+A Gateway is created the same way as any [Device](/docs/user-guide/device-management/introduction), with **Gateway mode** turned on.
 
 ![Gateways list](../../img/gateways/gateways-list.png)
 
@@ -66,6 +66,6 @@ This matters for access control: a user granted access to one specific device ca
   The platform does not restrict *which* devices a Gateway is allowed to relay for beyond what it has been credentialed to publish on — there is no separate approval step for "this Gateway may only speak for these devices." The channel a Gateway publishes to is the actual trust boundary: anything holding valid publish credentials for that channel can attribute a message to any device identity in the payload. Only grant Gateway publish credentials to trusted infrastructure, the same way you would for any device that can speak for others.
 </Callout>
 
-## Community and Enterprise
+## Visualization and Alarms
 
-Gateway mode, declaring devices, and the authorization behavior above are available in both editions. Enterprise-only surfaces that *visualize* device data — such as [Dashboards](/user-guide/dashboards/introduction) and [Alarms](/user-guide/alarms) — apply their usual edition gating on top, but do not treat Gateway-relayed devices any differently from directly-connected ones.
+Surfaces that *visualize* device data — such as [Dashboards](/docs/user-guide/dashboards/introduction) and [Alarms](/docs/user-guide/alarms) — do not treat Gateway-relayed devices any differently from directly-connected ones.

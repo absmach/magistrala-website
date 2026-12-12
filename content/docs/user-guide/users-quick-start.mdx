@@ -103,7 +103,7 @@ Click the `+ Create` button in the top-right corner to start. In addition to the
 
 Once you create a workspace, you are given **admin** role over the workspace by default. You are able to perform all actions available over the workspace and all the entities provisioned inside the workspace. You can also assign or invite members to the workspace with various levels of permissions. Click on the respective card to log into a workspace of your choice.
 
-We will delve deeper into Workspaces in [another section](/user-guide/workspace-management/workspace). For now you need to be able to log into a Workspace to move on to **Groups**.
+We will delve deeper into Workspaces in [another section](/docs/user-guide/workspace-management/workspace). For now you need to be able to log into a Workspace to move on to **Groups**.
 
 ## Create a Group
 
@@ -195,9 +195,8 @@ Devices can be connected to channels in groups. This is done in the **Connection
 
 ## Create a Rule
 
-<Callout type="warn" title="Enterprise Edition">
-  Rules Engine is part of Magistrala Enterprise Edition (EE). This step requires EE to be
-  deployed — see the [Rules Engine documentation](/user-guide/rules-engine/overview) for details.
+<Callout type="info" title="Rules Engine">
+  This step requires the Rules Engine service to be deployed — see the [Rules Engine documentation](/docs/user-guide/rules-engine/overview) for details.
 </Callout>
 
 To store any messages in the Magistrala database, you must first create and save a **Rule** using **Rules Engine**.
@@ -246,7 +245,7 @@ Click **Create** to save the rule.
 
 Your new rule will now appear in the Rules table, ready to process incoming messages.
 
-> More information about Rules Creation and Updating can be found in the [Rules Engine Section](/user-guide/rules-engine/overview)
+> More information about Rules Creation and Updating can be found in the [Rules Engine Section](/docs/user-guide/rules-engine/overview)
 
 ## Send a Message
 
@@ -275,7 +274,7 @@ mosquitto_pub -I <device_name> -u <device_id> -P <device_secret> -t m/<workspace
 
 :::info
 
-More information on how to send messages via the terminal can be found in the **Developer Docs**, under the [**Messaging section** in **Developer Tools**](/dev-guide/api#messages).
+More information on how to send messages via the terminal can be found in the **Developer Docs**, under the [**Messaging section** in **Developer Tools**](/docs/dev-guide/api#messages).
 
 :::
 

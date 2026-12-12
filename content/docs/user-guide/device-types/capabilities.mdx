@@ -10,7 +10,7 @@ keywords:
 image: /img/mg-preview.png
 ---
 
-What a [Device Type](/user-guide/device-types/introduction) actually declares — its **device attributes** and **commands** — lives on a **version**, not on the type itself. That declaration is immutable: once a version is created, its attributes and commands can't be edited. To change what a type declares, publish a new version.
+What a [Device Type](/docs/user-guide/device-types/introduction) actually declares — its **device attributes** and **commands** — lives on a **version**, not on the type itself. That declaration is immutable: once a version is created, its attributes and commands can't be edited. To change what a type declares, publish a new version.
 
 Because a version's declaration is immutable, a device that's bound to one version keeps validating against exactly that declaration forever — publishing a new version never invalidates devices already deployed against an older one. A version's **status**, unlike its declaration, isn't fixed at creation — see below.
 
