@@ -8380,3 +8380,43 @@ html[data-theme="dark"] .fx-core > rect:not(.fx-halo) {
   }
 }
 
+
+/* PLATFORM architecture: the FluxMQ and Atom cards keep their dark and cobalt look in dark mode
+   (--ink and --accent turn light there, which inverted them) */
+html[data-theme="dark"] .an.is-ink {
+  border-color: #ffffff26;
+  background: #16181f;
+  color: #fff;
+}
+html[data-theme="dark"] .an.is-atom {
+  border-color: #2f5bff;
+  background: #2f5bff;
+  box-shadow: 0 18px 44px -18px #2f5bffcc;
+}
+html[data-theme="dark"] .an.is-atom div > span {
+  color: #dfe6ff;
+}
+html[data-theme="dark"] .tree-role,
+html[data-theme="dark"] .mtree-n b {
+  background: #2f5bff;
+}
+
+/* HOME dashboards card: five real widgets from three Solution Pack dashboards, layered */
+.is-city .zshot {
+  position: absolute;
+  box-shadow:
+    0 26px 54px -22px #0b0c0f55,
+    0 2px 8px #0b0c0f12;
+}
+.is-city .d-bars { top: 0; left: 32px; width: 52%; }
+.is-city .d-area { top: 22px; right: 32px; width: 37%; }
+.is-city .d-map { top: 128px; left: 25%; width: 41%; z-index: 1; }
+.is-city .d-count { top: 150px; left: 32px; width: 23%; z-index: 2; }
+.is-city .d-dial { top: 112px; right: 9%; width: 20%; z-index: 3; }
+@media (max-width: 680px) {
+  .is-city .d-area,
+  .is-city .d-count { display: none; }
+  .is-city .d-bars { left: 22px; width: 80%; }
+  .is-city .d-map { top: 70px; left: auto; right: 16px; width: 58%; }
+  .is-city .d-dial { top: 150px; left: 14%; right: auto; width: 34%; }
+}
