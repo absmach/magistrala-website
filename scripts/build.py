@@ -676,9 +676,11 @@ class DocRenderer:
             .enable("strikethrough")
             .use(anchors_plugin, min_level=2, max_level=4, slug_func=slugify, permalink=True, permalinkSymbol="#")
         )
-        self.md.add_render_rule("fence", self._fence)
-        self.md.add_render_rule("image", self._image)
-        self.md.add_render_rule("link_open", self._link_open)
+        # Assign the bound methods directly: add_render_rule re-binds them to the renderer
+        # on some Python versions (3.12), which loses self.
+        self.md.renderer.rules["fence"] = self._fence
+        self.md.renderer.rules["image"] = self._image
+        self.md.renderer.rules["link_open"] = self._link_open
         self.current: Path = DOCS_SRC
         self.has_mermaid = False
 
