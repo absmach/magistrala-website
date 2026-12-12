@@ -331,4 +331,175 @@
     setInterval(tick, 1100);
     requestAnimationFrame(frame);
   }
+  // ----------------------------------------------- live dashboard widgets
+  // The home dashboards card shows real widget screenshots. These overlays keep them receiving
+  // readings: the gauge needle and value move, the counter grows, the bar chart and the area chart
+  // stream. Coordinates are the screenshots' own pixels. Without scripts, or with reduced motion,
+  // the screenshots show as captured.
+  const city = document.querySelector(".is-city");
+  if (city && !reduceMotion) {
+    const NS = "http://www.w3.org/2000/svg";
+    const el = (tag, attrs, parent) => {
+      const n = document.createElementNS(NS, tag);
+      for (const k in attrs) n.setAttribute(k, attrs[k]);
+      parent.appendChild(n);
+      return n;
+    };
+    const layer = (sel) => {
+      const box = city.querySelector(sel);
+      const img = box && box.querySelector("img");
+      if (!img) return null;
+      return el("svg", {
+        class: "d-live",
+        viewBox: `0 0 ${img.getAttribute("width")} ${img.getAttribute("height")}`,
+        preserveAspectRatio: "none",
+        "aria-hidden": "true",
+      }, box);
+    };
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    let running = false;
+    const every = (ms, fn) => setInterval(() => running && !document.hidden && fn(), ms);
+    const frames = [];
+    const stops = [];
+    const tween = (from, to, ms, fn) => {
+      const t0 = performance.now();
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / ms);
+        fn(from + (to - from) * (1 - (1 - k) ** 3));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    // Gauge: 0 to 120 over 270 degrees from 135; ring centre (279.7, 254.6), mid radius 241.
+    const dial = layer(".d-dial");
+    if (dial) {
+      const cx = 279.7, cy = 254.6, r = 241, C = 2 * Math.PI * r, arc = C * 0.75;
+      el("circle", { cx, cy, r, fill: "none", stroke: "#fff", "stroke-width": 24 }, dial);
+      el("polygon", { points: "-24,-13 152,-5 152,5 -24,13", fill: "#fff", transform: `translate(${cx} ${cy}) rotate(302.85)` }, dial);
+      el("rect", { x: 226, y: 328, width: 108, height: 46, fill: "#fff" }, dial);
+      el("circle", { cx, cy, r, fill: "none", stroke: "#e9ecf0", "stroke-width": 14, "stroke-dasharray": `${arc} ${C}`, transform: `rotate(135 ${cx} ${cy})` }, dial);
+      const prog = el("circle", { class: "d-prog", cx, cy, r, fill: "none", stroke: "#05097f", "stroke-width": 14, transform: `rotate(135 ${cx} ${cy})` }, dial);
+      const needle = el("polygon", { class: "d-needle", points: "-17,-3.5 -9,-9 145,0 -9,9 -17,3.5", fill: "#05097f" }, dial);
+      const text = el("text", { class: "d-val", x: cx, y: 366, "text-anchor": "middle" }, dial);
+      let v = 74.6;
+      const set = (val) => {
+        prog.style.strokeDasharray = `${(arc * val) / 120} ${C}`;
+        needle.style.transform = `translate(${cx}px, ${cy}px) rotate(${135 + val * 2.25}deg)`;
+      };
+      set(v);
+      text.textContent = v.toFixed(1);
+      every(2300, () => {
+        const from = v;
+        v = clamp(v + rnd(-11, 11) + (74.6 - v) * 0.3, 35, 112);
+        set(v);
+        tween(from, v, 1100, (x) => (text.textContent = x.toFixed(1)));
+      });
+    }
+
+    // Counter: new meters keep joining.
+    const count = layer(".d-count");
+    if (count) {
+      el("rect", { x: 376, y: 88, width: 296, height: 106, fill: "#fff" }, count);
+      const text = el("text", { class: "d-num", x: 663.7, y: 159.7, "text-anchor": "end" }, count);
+      let n = 12480;
+      text.textContent = n.toLocaleString("en-US");
+      every(1700, () => {
+        if (Math.random() < 0.5) return;
+        n += 1 + Math.floor(Math.random() * 3);
+        text.textContent = n.toLocaleString("en-US");
+      });
+    }
+
+    // Bar chart: each district's ten latest readings; a new one arrives and the rest move left.
+    const bars = layer(".d-bars");
+    if (bars) {
+      const X = [129, 177, 225, 273, 321, 369, 417, 466, 514, 562, 589, 637, 685, 733, 781, 829, 877, 925, 974, 1022];
+      const TOP = [61, 91, 86, 94, 79, 108, 85, 97, 104, 101, 92, 87, 94, 67, 113, 76, 106, 63, 69, 79];
+      const base = 211.5, unit = 1.783;
+      const vals = TOP.map((t) => (base - t) / unit);
+      const rects = X.map((x, i) => {
+        el("rect", { x: x - 2, y: 26, width: 21, height: base - 26 + 0.5, fill: "#fff" }, bars);
+        for (const gy of [33.7, 78.3, 122.7, 167.2]) el("rect", { x: x - 2, y: gy - 0.6, width: 21, height: 1.2, fill: "#f1f1f1" }, bars);
+        return el("rect", { class: "d-bar", x, y: base - 100 * unit, width: 16.5, height: 100 * unit, fill: i < 10 ? "#4d74b8" : "#fd3fc4" }, bars);
+      });
+      const draw = () => rects.forEach((r, i) => (r.style.transform = `scaleY(${vals[i] / 100})`));
+      draw();
+      every(2000, () => {
+        for (const s of [0, 10]) {
+          const last = vals[s + 9];
+          vals.splice(s, 1);
+          vals.splice(s + 9, 0, clamp(last + rnd(-18, 18) + (70 - last) * 0.35, 45, 95));
+        }
+        draw();
+      });
+    }
+
+    // Area chart: both series stream in from the right, Retail slowly drifting, Warehouse in waves.
+    const area = layer(".d-area");
+    if (area) {
+      const base = 311, unit = 2.81, step = 18.25, period = 950;
+      const grid = { stroke: "#f0f0f0", "stroke-width": 1.5, "stroke-dasharray": "4 4" };
+      const defs = el("defs", {}, area);
+      const stream = (id, [c0, c1], [x0, x1], vlines, colours, vals, next) => {
+        el("rect", { x: c0, y: 48, width: c1 - c0, height: base - 48, fill: "#fff" }, area);
+        for (const gy of [100.4, 171, 241.6]) el("line", { x1: c0, x2: c1, y1: gy, y2: gy, ...grid }, area);
+        for (const gx of vlines) el("line", { x1: gx, x2: gx, y1: 48, y2: base, ...grid }, area);
+        el("rect", { x: x0, y: 0, width: x1 - x0, height: base }, el("clipPath", { id }, defs));
+        const g = el("g", { "clip-path": `url(#${id})` }, area);
+        const fill = el("path", { fill: colours[0] }, g);
+        const line = el("path", { fill: "none", stroke: colours[1], "stroke-width": colours[2] }, g);
+        let acc = 0, last = 0;
+        const render = (off) => {
+          const p = vals.map((v, i) => [x0 + (i - off) * step, base - v * unit]);
+          let d = `M${p[0][0]},${p[0][1]}`;
+          for (let i = 0; i < p.length - 1; i++) {
+            const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], f = p[i + 2] || c;
+            d += `C${b[0] + (c[0] - a[0]) / 6},${b[1] + (c[1] - a[1]) / 6} ${c[0] - (f[0] - b[0]) / 6},${c[1] - (f[1] - b[1]) / 6} ${c[0]},${c[1]}`;
+          }
+          line.setAttribute("d", d);
+          fill.setAttribute("d", `${d}L${p[p.length - 1][0]},${base}L${p[0][0]},${base}Z`);
+        };
+        render(0);
+        frames.push((now) => {
+          if (last) acc += Math.min(now - last, 100) / period;
+          last = now;
+          while (acc >= 1) {
+            vals.shift();
+            vals.push(next(vals[vals.length - 1]));
+            acc -= 1;
+          }
+          render(acc);
+        });
+        stops.push(() => (last = 0));
+      };
+      let trend = 0;
+      stream("d-retail", [75, 444], [75, 440], [196, 318.5, 440], ["#f4c8b0", "#ddb199", 1.6],
+        [77.9, 77.2, 76.2, 75.4, 74.4, 73.7, 72.6, 71.9, 70.8, 70.1, 69, 67.3, 63.7, 59.1, 56.6, 55.2, 55.9, 61.2, 67.3, 71.2, 74.4, 76],
+        (v) => {
+          trend = trend * 0.75 + rnd(-2, 2);
+          return clamp(v + trend + (67 - v) * 0.14, 50, 86);
+        });
+      let phase = -1.4;
+      stream("d-warehouse", [478, 851], [482, 847], [563, 685, 848], ["#9066fb", "#3c10be", 2.2],
+        [85.8, 82.6, 77.2, 65.1, 51.6, 54.8, 76.2, 80.8, 66.9, 57.7, 66.2, 75.4, 69, 57.3, 60.9, 75.1, 77.6, 65.8, 58.4, 57.3, 56.6, 56.6],
+        () => {
+          phase += 1.25 + rnd(-0.2, 0.2);
+          return clamp(67 + 12 * Math.sin(phase) + rnd(-2.5, 2.5), 48, 86);
+        });
+    }
+
+    const loop = (now) => {
+      if (!running) return;
+      frames.forEach((f) => f(now));
+      requestAnimationFrame(loop);
+    };
+    new IntersectionObserver(([en]) => {
+      const was = running;
+      running = en.isIntersecting;
+      if (running && !was) requestAnimationFrame(loop);
+      if (!running) stops.forEach((f) => f());
+    }).observe(city);
+  }
 })();

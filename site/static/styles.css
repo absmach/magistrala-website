@@ -8402,8 +8402,11 @@ html[data-theme="dark"] .mtree-n b {
 }
 
 /* HOME dashboards card: five real widgets from three Solution Pack dashboards, layered */
-.is-city .zshot {
+.is-city .d-w {
   position: absolute;
+}
+.is-city .zshot {
+  width: 100%;
   box-shadow:
     0 26px 54px -22px #0b0c0f55,
     0 2px 8px #0b0c0f12;
@@ -8419,4 +8422,40 @@ html[data-theme="dark"] .mtree-n b {
   .is-city .d-bars { left: 22px; width: 80%; }
   .is-city .d-map { top: 70px; left: auto; right: 16px; width: 58%; }
   .is-city .d-dial { top: 150px; left: 14%; right: auto; width: 34%; }
+}
+
+/* HOME dashboards card: live readings drawn over the real widgets by app.js */
+@font-face {
+  font-family: "Inter Digits";
+  src: url("/assets/inter-bold-digits.woff2") format("woff2");
+  font-weight: 700;
+  font-display: block;
+}
+.d-live {
+  position: absolute;
+  inset: 1px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  overflow: hidden;
+  border-radius: 11px;
+  pointer-events: none;
+}
+.d-needle {
+  transition: transform 1.1s cubic-bezier(.3, 1.45, .45, 1);
+}
+.d-prog {
+  transition: stroke-dasharray 1.1s cubic-bezier(.3, 1.2, .45, 1);
+}
+.d-val {
+  font: 700 42px Arial, Helvetica, "Liberation Sans", sans-serif;
+  fill: #060a7b;
+}
+.d-num {
+  font: 700 80px "Inter Digits", Inter, sans-serif;
+  fill: #0b0c0f;
+}
+.d-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transition: transform .8s cubic-bezier(.3, .8, .3, 1);
 }
