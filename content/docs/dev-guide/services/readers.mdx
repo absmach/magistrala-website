@@ -13,6 +13,11 @@ keywords:
 image: /img/mg-preview.png
 ---
 
+<Callout type="info">
+  `timescale-reader` and `postgres-reader` are real, separately deployed services — see
+  [Architecture § Application & Data Services](/dev-guide/architecture#application--data-services)'s
+  "Timescale Reader."
+</Callout>
 
 The **Readers Service** in Magistrala provides functionality to read messages stored in the platform's databases. It supports querying and retrieving messages from databases like **TimescaleDB** and **PostgreSQL**, using flexible filtering and pagination mechanisms to meet diverse application needs.
 
@@ -117,7 +122,7 @@ The `ReadAll` function accepts a `PageMetadata` struct that supports the followi
 Send a request to retrieve messages with filtering by subtopic and time range.
 
 ```bash
-curl -X GET "http://localhost:8000/domain/{domainID}/channels/{channelID}/messages?subtopic=temperature&from=1700000000&to=1700500000&limit=5" \
+curl -X GET "http://localhost:8000/{workspaceID}/channels/{channelID}/messages?subtopic=temperature&from=1700000000&to=1700500000&limit=5" \
 -H "Authorization: Bearer <token>"
 
 ```
@@ -236,7 +241,7 @@ PostgreSQL readers share the same query parameters as TimescaleDB:
 Request messages using query parameters like `subtopic` and `time`.
 
 ```bash
-curl -X GET "http://localhost:8000/domain/{domainID}/channels/{channelID}/messages?subtopic=humidity&from=1701000000&to=1701500000&limit=3" \
+curl -X GET "http://localhost:8000/{workspaceID}/channels/{channelID}/messages?subtopic=humidity&from=1701000000&to=1701500000&limit=3" \
 -H "Authorization: Bearer <token>"
 
 ```

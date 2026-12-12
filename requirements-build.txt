@@ -1,0 +1,3 @@
+markdown-it-py==4.2.0
+mdit-py-plugins==0.7.0
+PyYAML==6.0.3

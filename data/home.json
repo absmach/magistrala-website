@@ -1,0 +1,296 @@
+{
+  "protocols": [
+    {
+      "id": "mqtt",
+      "label": "MQTT",
+      "color": "#22c55e",
+      "parts": [
+        {
+          "text": "mosquitto_pub",
+          "cls": "term-cmd"
+        },
+        {
+          "text": " -I ",
+          "cls": "term-flag"
+        },
+        {
+          "text": "\"WM Lyon Apt 01\"",
+          "cls": "term-str"
+        },
+        {
+          "text": " -u ",
+          "cls": "term-flag"
+        },
+        {
+          "text": "a679ab56-...aaf",
+          "cls": "term-val"
+        },
+        {
+          "text": " \\\n  -P ",
+          "cls": "term-flag"
+        },
+        {
+          "text": "<client_secret>",
+          "cls": "term-val"
+        },
+        {
+          "text": " \\\n  -t ",
+          "cls": "term-flag"
+        },
+        {
+          "text": "m/<channel>/c/<client>",
+          "cls": "term-val"
+        },
+        {
+          "text": " \\\n  -h ",
+          "cls": "term-flag"
+        },
+        {
+          "text": "<host>",
+          "cls": "term-str"
+        },
+        {
+          "text": " \\\n  -m ",
+          "cls": "term-flag"
+        },
+        {
+          "text": "'[{\"n\":\"pressure\",\"v\":123}]'",
+          "cls": "term-json"
+        },
+        {
+          "text": " \\\n  -p ",
+          "cls": "term-flag"
+        },
+        {
+          "text": "8883",
+          "cls": "term-num"
+        },
+        {
+          "text": " -d",
+          "cls": "term-flag"
+        },
+        {
+          "text": " --cafile ",
+          "cls": "term-flag"
+        },
+        {
+          "text": "/etc/ssl/certs/ca-certificates.crt",
+          "cls": "term-val"
+        }
+      ]
+    },
+    {
+      "id": "coap",
+      "label": "CoAP",
+      "color": "#3b82f6",
+      "parts": [
+        {
+          "text": "coap-cli",
+          "cls": "term-cmd"
+        },
+        {
+          "text": " post ",
+          "cls": "term-flag"
+        },
+        {
+          "text": "m/<channel>/c/<client>",
+          "cls": "term-val"
+        },
+        {
+          "text": " \\\n  -a ",
+          "cls": "term-flag"
+        },
+        {
+          "text": "<client_secret>",
+          "cls": "term-val"
+        },
+        {
+          "text": " \\\n  -d ",
+          "cls": "term-flag"
+        },
+        {
+          "text": "'[{\"n\":\"pressure\",\"v\":123}]'",
+          "cls": "term-json"
+        },
+        {
+          "text": " \\\n  -H ",
+          "cls": "term-flag"
+        },
+        {
+          "text": "<host>",
+          "cls": "term-str"
+        },
+        {
+          "text": " \\\n  -p ",
+          "cls": "term-flag"
+        },
+        {
+          "text": "5684",
+          "cls": "term-num"
+        },
+        {
+          "text": " -s",
+          "cls": "term-flag"
+        },
+        {
+          "text": " -A ",
+          "cls": "term-flag"
+        },
+        {
+          "text": "/etc/ssl/certs/ca-certificates.crt",
+          "cls": "term-val"
+        }
+      ]
+    },
+    {
+      "id": "ws",
+      "label": "WebSocket",
+      "color": "#a855f7",
+      "parts": [
+        {
+          "text": "wscat",
+          "cls": "term-cmd"
+        },
+        {
+          "text": " -c ",
+          "cls": "term-flag"
+        },
+        {
+          "text": "\"wss://<host>\n  /api/ws/m/<channel>/c/<client>\n  /?authorization=<client_secret>\"",
+          "cls": "term-str"
+        },
+        {
+          "text": " \\\n  -x ",
+          "cls": "term-flag"
+        },
+        {
+          "text": "'[{\"n\":\"pressure\",\"v\":123}]'",
+          "cls": "term-json"
+        },
+        {
+          "text": " \\\n  --ca ",
+          "cls": "term-flag"
+        },
+        {
+          "text": "/etc/ssl/certs/ca-certificates.crt",
+          "cls": "term-val"
+        }
+      ]
+    },
+    {
+      "id": "http",
+      "label": "HTTP",
+      "color": "#f59e0b",
+      "parts": [
+        {
+          "text": "curl",
+          "cls": "term-cmd"
+        },
+        {
+          "text": " -s -S -i",
+          "cls": "term-flag"
+        },
+        {
+          "text": " \\\n  --cacert ",
+          "cls": "term-flag"
+        },
+        {
+          "text": "/etc/ssl/certs/ca-certificates.crt",
+          "cls": "term-val"
+        },
+        {
+          "text": " \\\n  -X ",
+          "cls": "term-flag"
+        },
+        {
+          "text": "POST",
+          "cls": "term-method"
+        },
+        {
+          "text": " \\\n  -H ",
+          "cls": "term-flag"
+        },
+        {
+          "text": "\"Content-Type: application/senml+json\"",
+          "cls": "term-str"
+        },
+        {
+          "text": " \\\n  -H ",
+          "cls": "term-flag"
+        },
+        {
+          "text": "\"Authorization: Client <client_secret>\"",
+          "cls": "term-str"
+        },
+        {
+          "text": " \\\n  https://<host>\n  /api/http/m/<channel>/c/<client>/",
+          "cls": "term-str"
+        },
+        {
+          "text": " \\\n  -d ",
+          "cls": "term-flag"
+        },
+        {
+          "text": "'[{\"n\":\"pressure\",\"v\":123}]'",
+          "cls": "term-json"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I run Magistrala?",
+      "answer": "Clone the repository and run make run_latest args=-d — the Get started guide walks you from there to your first message in a few minutes. The platform is container-native, so the same images run on Docker Compose, Kubernetes, at the edge or in a hybrid setup. If you would rather not operate it yourself, Abstract Machines offers managed hosting and commercial support."
+    },
+    {
+      "question": "Is all of Magistrala open source?",
+      "answer": "Yes. The entire platform — device management, messaging, Rules Engine, Alarms, Reports, Dashboards and Solution Packs — is released under the Apache 2.0 license, allowing both personal and commercial use. There is no separate closed edition. The project is maintained by Abstract Machines and an active developer community."
+    },
+    {
+      "question": "How can I contribute?",
+      "answer": "Magistrala is developed in the open on GitHub. Start with issues labeled good-first-issue, read the contribution guide, and open a pull request. Questions and ideas are welcome in GitHub Discussions and on Matrix."
+    },
+    {
+      "question": "Is role-based access control (RBAC) supported?",
+      "answer": "Yes. Magistrala implements fine-grained RBAC with roles and policies at workspace, group, device, and channel scope. Authorization is handled by Atom, Magistrala's identity and authorization service, and every request is checked at runtime."
+    },
+    {
+      "question": "Which message broker does Magistrala use?",
+      "answer": "Magistrala is built on FluxMQ, an open-source broker for both messaging and durable event streams. It handles MQTT v3/v5, WebSocket, HTTP, CoAP, and AMQP, with TLS and mTLS fully supported."
+    },
+    {
+      "question": "Can I integrate with external MQTT brokers?",
+      "answer": "Yes. Magistrala supports integration with external MQTT brokers using protocol adapters and bridge configurations, with token-based authentication and fine-grained access control. Compatible with Mosquitto, EMQX, and others."
+    },
+    {
+      "question": "What are Magistrala Solution Packs?",
+      "answer": "Magistrala Solution Packs are pre-configured IoT application templates that include industry-specific device groups, communication channels, data analysis rules, real-time dashboards, and automated report generators. They allow organizations to deploy production-ready solutions for use cases like smart energy, water metering, and cold chain in minutes rather than months."
+    },
+    {
+      "question": "Can I customize a Solution Pack?",
+      "answer": "Yes. Every Solution Pack is fully customizable. Once deployed, you can modify dashboards, add custom rules, integrate additional sensor types, and scale the number of clients to meet your specific operational needs while benefiting from the pre-built architectural foundations."
+    }
+  ],
+  "solutionsFaq": [
+    {
+      "question": "What is a Magistrala Solution Pack?",
+      "answer": "A Solution Pack is a pre-configured IoT application template that includes industry-specific device groups, communication channels, data analysis rules, real-time dashboards, and automated report generators. It lets organizations deploy production-ready IoT solutions for verticals like smart energy, water metering, and cold chain in minutes rather than months."
+    },
+    {
+      "question": "Can I customize a Solution Pack after deploying it?",
+      "answer": "Yes. Every Solution Pack is fully customizable. Once deployed, you can modify dashboards, add custom rules, integrate additional sensor types, and scale the number of clients to meet your specific operational needs — while benefiting from the pre-built architectural foundations."
+    },
+    {
+      "question": "Do Solution Packs work with my existing hardware?",
+      "answer": "Magistrala natively supports MQTT, HTTP, CoAP, and WebSocket. Other field protocols (Modbus, LoRaWAN, NB-IoT, etc.) are supported by attaching an external protocol adapter that translates device data into one of the native protocols before ingestion."
+    },
+    {
+      "question": "Are Solution Packs open source?",
+      "answer": "Yes. Solution Packs are part of the open-source platform and released under Apache 2.0, like the rest of Magistrala. Install them on your own deployment, adapt them, or contribute new ones."
+    },
+    {
+      "question": "What happens if I need a vertical not listed here?",
+      "answer": "Magistrala is protocol-agnostic and fully extensible. You can build a custom solution on top of the same platform core that powers every pack — using the same device management, RBAC, rules engine, and dashboard infrastructure. Share your idea in GitHub Discussions — new packs are welcome as contributions."
+    }
+  ]
+}

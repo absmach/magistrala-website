@@ -15,11 +15,15 @@ image: /img/mg-preview.png
 ---
 
 
-Magistrala supports various storage databases in which messages are stored:
+<Callout type="warn">
+Postgres and Timescale (`postgres-writer`/`postgres-reader`, `timescale-writer`/`timescale-reader`)
+are the currently supported storage backends. `docker/addons/` no longer includes Cassandra,
+MongoDB, or InfluxDB writer/reader add-ons — the sections below describing them predate their
+removal and are kept for historical reference only.
+</Callout>
 
-- CassandraDB
-- MongoDB
-- InfluxDB
+Magistrala currently supports these storage databases for messages:
+
 - PostgreSQL
 - Timescale
 
@@ -35,14 +39,14 @@ Writers provide an implementation of various `message writers`. Message writers 
 
 ### Subscriber config
 
-Each writer can filter messages based on subjects list that is set in `config.toml` configuration file. If you want to listen on all subjects, just set the field `subjects` in the `[subscriber]` section as `["channels.>"]`, otherwise pass the list of subjects. Here is an example:
+Each writer can filter messages based on a topics list that is set in the `config.toml` configuration file's `[subscriber]` section. This is a *different* topic namespace from the channel pub/sub topics covered in the [Subtopics Section][subtopic]: writers consume from the broker's internal `writers/#` queue (every message a rule or writer-bound publish routes there), not directly from `channels.<channel_id>...`. If you want to listen on every writer topic, leave `topics` at its default `["writers/#"]`; otherwise pass a list of more specific filters. Filters are slash-delimited and support the MQTT-style wildcards `+` (one level) and `#` (a variable-length trailing suffix), for both NATS and FluxMQ builds. Here is an example:
 
 ```toml
 [subscriber]
-subjects = ["channels.*.messages.bedroom.temperature","channels.*.messages.bedroom.humidity"]
+topics = ["writers/<domain_id>/c/<channel_id>/bedroom/temperature", "writers/<domain_id>/c/<channel_id>/bedroom/humidity"]
 ```
 
-Regarding the [Subtopics Section][subtopic] in the messaging page, the example `channels/<channel_id>/messages/bedroom/temperature` can be filtered as `"channels.*.bedroom.temperature"`. The formatting of this filtering list is determined by the default message broker, NATS, format ([Subject-Based Messaging][nats-subject] & [Wildcards][nats-wildcards]).
+Regarding the [Subtopics Section][subtopic] in the messaging page, a message published to `m/<domain_id>/c/<channel_id>/bedroom/temperature` is republished to writers under `writers/<domain_id>/c/<channel_id>/bedroom/temperature` - substitute your actual domain and channel IDs, or use `+` in their place to match across all of them (e.g. `writers/+/c/+/bedroom/temperature`).
 
 ### Transformer config
 
@@ -167,6 +171,30 @@ docker-compose -f docker/addons/timescale-writer/docker-compose.yml up -d
 
 Timescale default port (5432) is exposed, so you can use various tools for database inspection and data visualization.
 
+By default, the `timescale-writer` add-on's `config.toml` has no `[transformer]` section at all, which means it silently falls back to the SenML transformer (see [Transformer config](#transformer-config) above) - it will not persist JSON messages, including ones saved via the Rules Engine's [Internal DB (JSON)](/user-guide/rules-engine/overview#store-as-json) output.
+
+#### Running SenML and JSON Writers Together
+
+A single writer *process* is locked to whichever transformer `format` its `config.toml` specifies - it can't switch between SenML and JSON per message. To store both formats at once, run a **second** `timescale-writer` instance dedicated to JSON, alongside the default SenML one:
+
+1. Copy the `timescale-writer` add-on's compose service (or the `MG_TIMESCALE_WRITER_CONFIG_PATH` config it loads) to a second instance, e.g. `timescale-writer-json`.
+2. Give the new instance a `config.toml` with the JSON transformer. The `[subscriber]` section's `topics` key takes slash-delimited MQTT-style filters (`+` for one level, `#` for a variable-length trailing suffix) - the same syntax the writer add-ons already use, for both NATS and FluxMQ builds:
+
+   ```toml
+   [subscriber]
+   topics = ["writers/+/c/+/json"]
+
+   [transformer]
+   format = "JSON"
+   ```
+
+   This particular filter matches messages whose subtopic is exactly `json` - the case where the rule's input channel itself has no subtopic, which the Rules Engine's [Internal DB (JSON)](/user-guide/rules-engine/overview#store-as-json) output produces by default. If your rule's input channel does have a subtopic, the JSON output appends `/json` to it instead (e.g. an input subtopic of `devices/dev-1` becomes `devices/dev-1/json`), which needs an extra `+` per subtopic level to match, e.g. `writers/+/c/+/+/json`.
+3. Leave the existing SenML `timescale-writer` instance's `config.toml` and `topics` filter unchanged (it defaults to `["writers/#"]`, matching every writer-bound message regardless of format).
+
+`#` is a trailing wildcard only - it can't express "anything ending in `.../json`" regardless of depth in a single filter, so a topic tree with subtopics of varying depth needs either one `+`-based filter per depth you expect, or falling back to the broader `["writers/#"]` catch-all. With that catch-all, the JSON writer attempts to parse every message it receives as JSON: messages whose subtopic doesn't end in a `json` segment still get stored, just under a table named after whatever their own last subtopic segment is, rather than the `json` table - harmless clutter, not data corruption, but worth scoping down with the `+`-based filter above once you know your deployment's topic structure.
+
+As explained above, the JSON transformer derives its destination table from the last segment of the message's subtopic - so messages published (or, from a rule, saved) with a subtopic ending in `json` land in a table literally named `json`, matching what a channel's [Message Views](/user-guide/message-views) JSON-format view queries for.
+
 ## Readers
 
 Readers provide an implementation of various `message readers`. Message readers are services that consume normalized (in `SenML` format) Magistrala messages from data storage and opens HTTP API for message consumption. Installing corresponding writer before reader is implied.
@@ -261,9 +289,7 @@ To start Timescale reader, execute the following command:
 docker-compose -f docker/addons/timescale-reader/docker-compose.yml up -d
 ```
 
-[subtopic]: /docs/dev-guide/dev-tools/messaging#subtopics
-[nats-subject]: https://docs.nats.io/nats-concepts/subjects
-[nats-wildcards]: https://docs.nats.io/nats-concepts/subjects#wildcards
-[writers]: /docs/dev-guide/dev-tools/storage#writers
+[subtopic]: /dev-guide/dev-tools/messaging#subtopics
+[writers]: /dev-guide/dev-tools/storage#writers
 [influxdb]: https://docs.influxdata.com/influxdb
-[readers-api]: https://magistrala.absmach.eu/docs/dev-guide/services/readers/
+[readers-api]: /dev-guide/services/readers/

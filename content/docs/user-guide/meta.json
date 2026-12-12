@@ -1,18 +1,23 @@
 {
   "title": "User-guide",
   "pages": [
-    "architecture",
     "users-quick-start",
     "solution-packs",
-    "domain-management",
-    "clients-management",
+    "workspace-management",
+    "device-management",
+    "gateway-management",
+    "device-types",
+    "bootstrap",
     "dashboards",
     "rules-engine",
     "messaging",
+    "message-views",
     "alarms",
     "reports",
+    "platform-management",
     "profile-management",
     "pats",
+    "support",
     "metadata"
   ],
   "defaultOpen": true

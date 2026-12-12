@@ -16,6 +16,13 @@ image: /img/mg-preview.png
 
 Welcome to the **Magistrala Developer Guide**! This guide provides comprehensive instructions for installing, building, running, and interacting with Magistrala, an advanced messaging platform. Follow the steps below to get started with Magistrala development, understand its architecture, and interact with the system.
 
+<Callout type="warn">
+  The example command *output* further down this page — service log lines like
+  `magistrala-users`, `magistrala-clients`, `magistrala-broker`, and the `SpiceDB Schema
+  Management` section — predates the Atom migration. Treat those specific blocks as illustrative
+  history, not current output.
+</Callout>
+
 ## Fast Start
 
 To spin up Magistrala, run the following commands:
@@ -103,18 +110,23 @@ Individual microservices can be built with:
 make <microservice_name>
 ```
 
+`<microservice_name>` must be one of the names in the Makefile's `SERVICES` list — currently
+`atom-bootstrap`, `certs`, `postgres-writer`, `postgres-reader`, `timescale-writer`,
+`timescale-reader`, and `fluxmq`. Services outside this list (e.g. `auth`, which still has a
+`cmd/auth` entry point) can be built directly with `go build -o build/<name> cmd/<name>/main.go`.
+
 For example:
 
 ```bash
-make bootstrap
+make atom-bootstrap
 ```
 
-will build the Bootstrap microservice.
+will build the Atom Bootstrap microservice.
 
 The response will be:
 
 ```bash
-CGO_ENABLED=0 GOOS= GOARCH=amd64 GOARM= go build -tags nats --tags nats -ldflags "-s -w -X 'github.com/absmach/magistrala.BuildTime=2025-02-11_14:54:15' -X 'github.com/absmach/magistrala.Version=unknown' -X 'github.com/absmach/magistrala.Commit=ddc43c482f6c98f3a4d49aa1d609bfae9e0e7d34'" -o build/bootstrap cmd/bootstrap/main.go
+CGO_ENABLED=0 GOOS= GOARCH=amd64 GOARM= go build -tags nats --tags nats -ldflags "-s -w -X 'github.com/absmach/magistrala.BuildTime=2025-02-11_14:54:15' -X 'github.com/absmach/magistrala.Version=unknown' -X 'github.com/absmach/magistrala.Commit=ddc43c482f6c98f3a4d49aa1d609bfae9e0e7d34'" -o build/atom-bootstrap cmd/atom-bootstrap/main.go
 ```
 
 #### Build Dockers
@@ -134,7 +146,7 @@ make docker_<microservice_name>
 For example:
 
 ```bash
-make docker_bootstrap
+make docker_atom-bootstrap
 ```
 
 > N.B. Magistrala creates `FROM scratch` docker containers which are compact and small in size.
@@ -193,10 +205,12 @@ Assuming all required tools are installed and the necessary ports are available,
 git clone https://github.com/absmach/magistrala.git
 cd magistrala
 export MG_UI_DOCKER_ACCEPT_EULA=yes
-make run args=-d
+make run_latest args=-d
 ```
 
 Go to [http://localhost:3000](http://localhost:3000) to start using UI.
+
+(Corrected from a bare `make run`, which is not a target in the current `Makefile` — verified `run_latest`, `run_latest_ci`, `run_stable`, `run_live`, `run_tls`, `run_addons`, and `rundev` all exist; there is no plain `run`.)
 
 ### Suggested workflow
 
@@ -225,6 +239,12 @@ docker-compose -f docker/docker-compose.yml -f docker/docker-compose.custom1.yml
 ```
 
 In the command above each successive file overrides the previous parameters.
+
+<Callout type="warn" title="NATS is no longer the default broker">
+  FluxMQ is now Magistrala's default message broker; NATS is only available as a build-time
+  alternative. The override mechanism shown below still applies, but this specific example
+  targets the legacy `nats` service and won't apply to a default FluxMQ setup.
+</Callout>
 
 A practical example in our case would be to enable debugging and tracing in NATS so that we can see better how are the messages moving around.
 
@@ -264,18 +284,15 @@ Build `magistrala-cli` by following the [CLI guide][cli].
 
 ### Step 6 - Provision the System
 
-Once installed, you can use the CLI to quick-provision the system for testing:
+<Callout type="warn" title="This command no longer exists">
+  `magistrala-cli provision test` and the example output below are from the pre-Atom CLI. There is
+  no `provision` command in the current CLI. To provision a workspace with devices and channels
+  today, use [`workspaces create`](/dev-guide/cli/workspaces-cli),
+  [`devices create`](/dev-guide/cli/devices-cli), and [`channels
+  create`](/dev-guide/cli/channels-cli) directly.
+</Callout>
 
-```bash
-magistrala-cli provision test
-```
-
-This command actually creates a temporary testing user, logs it in, then creates two clients and two channels on behalf of this user.
-This quickly provisions a Magistrala system with one simple testing scenario.
-
-You can read more about system provisioning in the dedicated [Provisioning][provisioning] chapter
-
-Output of the command follows this pattern:
+Output of the old command followed this pattern (kept for historical reference only):
 
 ```json
 {
@@ -373,16 +390,17 @@ With Magistrala running, you can now send messages.
 
 #### Send Messages
 
-Once system is provisioned, a `client` can start sending messages on a `channel`:
+<Callout type="warn" title="This command no longer exists">
+  There is no `messages` command in the current CLI. Send messages over the platform's protocol
+  adapters (HTTP, MQTT, CoAP, WebSocket) directly instead — see [Architecture § Who
+  Connects](/dev-guide/architecture#who-connects). The example below is kept for historical
+  reference only.
+</Callout>
+
+Once system is provisioned, a device can start sending messages on a channel. The old command looked like:
 
 ```bash
 magistrala-cli messages send <channel_id> <JSON_string> <client_secret>
-```
-
-For example:
-
-```bash
-magistrala-cli messages send a31e16f8-343c-4366-8b4f-c95e190937f4 '[{"bn":"some-base-name:","bt":1.276020076001e+09, "bu":"A","bver":5, "n":"voltage","u":"V","v":120.1}, {"n":"current","t":-5,"v":1.2}, {"n":"current","t":-4,"v":1.3}]' fc9473d8-6756-4fcc-968f-ea43cd0b803b
 ```
 
 In the Magistrala system terminal you should see following logs:
@@ -451,6 +469,13 @@ GOOS=linux GOARCH=arm GOARM=7 make
 
 ## Message Broker
 
+<Callout type="warn" title="FluxMQ is now the default message broker">
+  This section describes the previous NATS-based local dev setup. **FluxMQ** is now Magistrala's
+  default message broker; NATS remains available only as a build-time alternative. See
+  [Architecture](/dev-guide/architecture) for the current model. The content below is kept for
+  historical reference only.
+</Callout>
+
 Magistrala uses NATS as it's default central message bus. For development purposes (when not run via Docker), it expects that NATS is installed on the local system.
 
 To do this execute:
@@ -517,7 +542,7 @@ postgres=# ALTER USER magistrala WITH LOGIN ENCRYPTED PASSWORD 'magistrala';
 
 ### Deployment Prerequisites
 
-Magistrala depends on several infrastructural services, notably the default message broker, [NATS][nats] and [PostgreSQL][postgresql] database.
+Magistrala depends on several infrastructural services, notably the default message broker, FluxMQ, and the [PostgreSQL][postgresql] database.
 
 ## Troubleshooting
 
@@ -538,73 +563,18 @@ With Magistrala installed and running, you can now explore its messaging capabil
 
 ---
 
-## SpiceDB Schema Management
+## Authorization schema management
 
-Magistrala's authorization is powered by [SpiceDB](https://authzed.com/spicedb). The schema is split across two source files and merged into a single deployable schema:
-
-| File | Purpose |
-|---|---|
-| `docker/spicedb/override-schema.zed` | Magistrala extensions (alarm, rule, report definitions + domain/team injections) — edit this file to extend the schema |
-| `docker/spicedb/combined-schema.zed` | Generated output — the schema actually loaded into SpiceDB at runtime |
-
-> **Never edit `combined-schema.zed` directly.** It is auto-generated and will be overwritten on the next combine run.
-
-The `docker/spicedb/` directory intentionally contains only `override-schema.zed` and `combined-schema.zed`. Any stale `schema.zed` that appears there (e.g. after a manual copy) is automatically removed by the combine script.
-
-### Fetching the Latest Magistrala Schema
-
-When Magistrala publishes upstream schema changes, pull them and regenerate the combined schema with:
-
-```bash
-make fetch_magistrala
-```
-
-This runs `scripts/magistrala.sh`, which:
-
-1. Clones the Magistrala repository (sparse checkout, `docker/` folder only).
-2. Replaces `docker/magistrala-docker/` with the freshly fetched files.
-3. Automatically runs `scripts/combine-schema.sh` to regenerate `combined-schema.zed`.
-
-### How the Combine Script Works
-
-`scripts/combine-schema.sh` merges the two schemas by injecting Magistrala's extensions directly into the upstream Magistrala schema:
-
-1. **Extract the `domain` overlay block** from `override-schema.zed` — reads Magistrala-specific relations (e.g. `alarm_update`, `rule_create`), domain-level permissions (e.g. `alarm_read_permission`), and the `membership_extension` expression.
-2. **Extract the `team` overlay block** — same process, relations only.
-3. **Inject into the upstream Magistrala schema** — Magistrala relations and permissions are inserted after the last Magistrala group relation/permission; `membership_extension` is spliced into `permission membership` before `organization->admin`.
-4. **Append remaining definitions** — the overlay `domain`/`team` blocks are stripped (already merged); everything else (`definition alarm`, `definition rule`, `definition report`, etc.) is appended verbatim.
-5. **Write output** to `docker/spicedb/combined-schema.zed` with a generated-file header.
-6. **Clean up** — any stale `docker/spicedb/schema.zed` is removed.
-
-### Adding a New Entity to the Schema
-
-To extend the schema with a new Magistrala entity (for example `dashboard`):
-
-1. In `override-schema.zed`, add the new relations and permissions to the overlay `definition domain` block (e.g. `dashboard_read`, `dashboard_read_permission`).
-2. Update `permission membership_extension` in the overlay domain block to include the new relations.
-3. Mirror the new relations in the overlay `definition team` block.
-4. Add the entity definition (`definition dashboard { ... }`) below the team block in `override-schema.zed`.
-5. Regenerate:
-
-```bash
-sh scripts/combine-schema.sh
-```
-
-6. Update `docker/permission.yaml` with the new entity's operation-to-permission mappings.
-
-### Regenerating Without Fetching
-
-If you only changed `override-schema.zed` and don't need a Magistrala update:
-
-```bash
-sh scripts/combine-schema.sh
-```
+<Callout type="warn" title="This section describes a service that no longer exists">
+  There is no SpiceDB deployment. Authorization is now provided by Atom — see
+  [Architecture § Identity & Access Control](/dev-guide/architecture#identity--access-control).
+  The SpiceDB schema workflow below is kept for historical reference only.
+</Callout>
 
 [docker]: https://docs.docker.com/install/
 [docker-compose]: https://docs.docker.com/compose/install/
 [mg-releases]: https://github.com/absmach/magistrala/releases
-[cli]: /docs/dev-guide/cli/introduction-to-cli
-[provisioning]: /docs/dev-guide/cli/provision-cli
+[cli]: /dev-guide/cli/introduction-to-cli
 [magistrala-repo]: https://github.com/absmach/magistrala
 [golang-protobuf]: https://github.com/golang/protobuf
 [protobuf-install]: https://github.com/golang/protobuf#installation

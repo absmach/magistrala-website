@@ -2,19 +2,19 @@
   "title": "Dev Guide",
   "pages": [
     "introduction",
-    "agent",
-    "architecture",
     "getting-started",
+    "architecture",
+    "storage-architecture",
     "entities",
     "cli",
     "services",
     "api",
     "authorization",
     "dev-tools",
-    "edge",
     "certs",
-    "extensions",
-    "benchmark"
+    "agent",
+    "edge",
+    "extensions"
   ],
   "defaultOpen": true
 }

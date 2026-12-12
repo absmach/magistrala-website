@@ -1,0 +1,135 @@
+<main id="main">
+  <section class="hx hx-page is-dark">
+    <div class="container hx-narrow">
+      <span class="eyebrow">{{mark}} Get started</span>
+      <h1>From zero to your first message <em>in five minutes.</em></h1>
+      <p class="hx-lead">Run the full platform with the UI on your own machine, connect a device and watch its data arrive. No account, no license key, no cloud.</p>
+      <ul class="needs mono">
+        <li>{{icon:check}}Git</li>
+        <li>{{icon:check}}GNU Make</li>
+        <li>{{icon:check}}OpenSSL</li>
+        <li>{{icon:check}}Docker + Compose plugin</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container guide">
+      <ol class="gsteps">
+        <li class="gstep reveal" id="run">
+          <div class="gstep-copy">
+            <span class="gstep-num mono">01</span>
+            <h2>Run Magistrala</h2>
+            <p>Clone the repository and start the stack. The first run generates certificates and secrets, then pulls the images.</p>
+          </div>
+          <div class="term">
+            <div class="term-bar"><span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-tab" aria-selected="true">bash</span><button type="button" class="term-copy" data-copy>{{icon:copy}}<span>Copy</span></button></div>
+            <pre><code><span class="prompt">$ </span><span class="t-cmd">git</span> clone https://github.com/absmach/magistrala.git
+<span class="prompt">$ </span><span class="t-cmd">cd</span> magistrala
+<span class="prompt">$ </span><span class="t-cmd">make</span> run_latest <span class="t-flag">args=-d</span></code></pre>
+          </div>
+        </li>
+
+        <li class="gstep reveal" id="sign-in">
+          <div class="gstep-copy">
+            <span class="gstep-num mono">02</span>
+            <h2>Sign in</h2>
+            <p>Open <a href="http://localhost:3000">localhost:3000</a> and sign in with the default account.</p>
+          </div>
+          <div class="gstep-body">
+            <div class="creds">
+              <div><span class="mono">Username</span><code>admin</code></div>
+              <div><span class="mono">Password</span><code>12345678</code></div>
+            </div>
+            <p class="note">{{icon:alert-triangle}}<span>These defaults are for local evaluation. Before you expose a deployment to a network, change the passwords and secrets in <code>docker/.env</code>.</span></p>
+          </div>
+        </li>
+
+        <li class="gstep reveal" id="first-message">
+          <div class="gstep-copy">
+            <span class="gstep-num mono">03</span>
+            <h2>Create a device and a channel</h2>
+            <p>Everything happens inside a workspace. Its ID is in the page URL once you open it.</p>
+          </div>
+          <ol class="ui-steps">
+            <li><span>Create a workspace and open it.</span></li>
+            <li><span>Under <b>Channels</b>, create a channel.</span></li>
+            <li><span>Under <b>Devices</b>, create a device and choose its <b>Key</b>.</span></li>
+            <li><span>In the device’s <b>Connections</b> tab, connect the channel with <b>Publish</b> and <b>Subscribe</b>.</span></li>
+          </ol>
+        </li>
+
+        <li class="gstep reveal" id="publish">
+          <div class="gstep-copy">
+            <span class="gstep-num mono">04</span>
+            <h2>Send your first message</h2>
+            <p>Publish as the device over HTTP, using the IDs from the UI. A <code>200</code> means the message was accepted.</p>
+          </div>
+          <div class="term">
+            <div class="term-bar"><span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-tab" aria-selected="true">HTTP</span><button type="button" class="term-copy" data-copy>{{icon:copy}}<span>Copy</span></button></div>
+            <pre><code><span class="prompt">$ </span><span class="t-cmd">curl</span> <span class="t-flag">-i -u</span> <span class="t-str">"&lt;device_id&gt;:&lt;device_key&gt;"</span> \
+    <span class="t-flag">-H</span> <span class="t-str">"Content-Type: application/senml+json"</span> \
+    <span class="t-flag">-d</span> <span class="t-json">'[{"bn":"sensor:","n":"temperature","u":"Cel","v":21.5}]'</span> \
+    http://localhost/http/m/<span class="t-val">&lt;workspace_id&gt;</span>/c/<span class="t-val">&lt;channel_id&gt;</span></code></pre>
+          </div>
+        </li>
+
+        <li class="gstep reveal" id="subscribe">
+          <div class="gstep-copy">
+            <span class="gstep-num mono">05</span>
+            <h2>Receive it over MQTT</h2>
+            <p>The same credentials and topic work over MQTT on port <code>1883</code>. Subscribe, then publish again.</p>
+          </div>
+          <div class="term">
+            <div class="term-bar"><span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-tab" aria-selected="true">MQTT</span><button type="button" class="term-copy" data-copy>{{icon:copy}}<span>Copy</span></button></div>
+            <pre><code><span class="prompt">$ </span><span class="t-cmd">mosquitto_sub</span> <span class="t-flag">-h</span> localhost <span class="t-flag">-u</span> <span class="t-str">"&lt;device_id&gt;"</span> <span class="t-flag">-P</span> <span class="t-str">"&lt;device_key&gt;"</span> \
+    <span class="t-flag">-t</span> <span class="t-str">"m/&lt;workspace_id&gt;/c/&lt;channel_id&gt;"</span></code></pre>
+          </div>
+          <p class="gstep-foot">Done for now? Stop the stack with <code>make run_latest down</code>.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================================ NEXT -->
+  <section class="section is-pale">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">{{mark}} Next steps</span>
+        <h2>Where to go from here.</h2>
+      </div>
+      <div class="deploy">
+        <a class="deploy-card reveal" href="/solutions/"><span class="deploy-ic">{{icon:package}}</span><strong>Install a Solution Pack</strong><p>Devices, rules, alarms, dashboards and reports for one industry, set up in a single step.</p><span class="link-arrow">Solution Packs {{icon:arrow-right}}</span></a>
+        <a class="deploy-card reveal" href="/docs/user-guide/dashboards/introduction/"><span class="deploy-ic">{{icon:layout-dashboard}}</span><strong>Build a dashboard</strong><p>Charts, gauges, maps and controls on live and historical data, without code.</p><span class="link-arrow">Dashboards guide {{icon:arrow-right}}</span></a>
+        <a class="deploy-card reveal" href="/docs/user-guide/rules-engine/overview/"><span class="deploy-ic">{{icon:git-branch}}</span><strong>Write a rule</strong><p>Turn readings into alarms, emails, reports or messages to other systems.</p><span class="link-arrow">Rules Engine {{icon:arrow-right}}</span></a>
+        <a class="deploy-card reveal" href="/docs/dev-guide/getting-started/"><span class="deploy-ic">{{icon:wrench}}</span><strong>Build from source</strong><p>Compile the services, run them in development mode and configure every component.</p><span class="link-arrow">Developer guide {{icon:arrow-right}}</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================= FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head is-center reveal">
+        <span class="eyebrow">{{mark}} FAQ</span>
+        <h2>Frequently asked questions</h2>
+      </div>
+<!--@faq-->
+    </div>
+  </section>
+
+  <section class="section is-tight">
+    <div class="container">
+      <div class="cta">
+        <span class="eyebrow">{{mark}} Stuck?</span>
+        <h2>Ask the people who build it.</h2>
+        <p>The maintainers and the community answer questions in GitHub Discussions and on Matrix.</p>
+        <div class="hero-actions">
+          <a class="button button-accent" href="{{repo}}/discussions">GitHub Discussions {{icon:arrow-up-right}}</a>
+          <a class="button button-ghost-dark" href="{{matrix}}">Chat on Matrix</a>
+        </div>
+        <p class="cta-aside">Running it in production and want a hand? <a href="{{company}}/products/magistrala/">Abstract Machines offers managed hosting and support</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>

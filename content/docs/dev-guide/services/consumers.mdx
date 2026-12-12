@@ -13,6 +13,13 @@ keywords:
 image: /img/mg-preview.png
 ---
 
+<Callout type="info" title="Writers are real; Notifiers are dead code">
+  There is no standalone `cmd/consumers` binary — `consumers/` is a library package imported by
+  `cmd/timescale-writer` and `cmd/postgres-writer`. The **Writers** section below is current. The
+  **Notifiers** section (SMTP/SMPP) is not: `consumers/notifiers/*` still exists as source but
+  nothing wires it up to a running service. The current mechanism for the one notification
+  Magistrala still sends (workspace-invitation emails) is Atom, not this package.
+</Callout>
 
 The **Consumers Service** in Magistrala handles the processing, storage, and notification of messages received from various channels. It is divided into two primary groups:
 
@@ -27,6 +34,16 @@ Consumers process messages in two primary ways:
 ## Writers
 
 Writers are responsible for persisting messages into databases for storage, analysis, and future retrieval. Magistrala supports two primary database writers:
+
+<Callout type="warn" title="Selective persistence">
+  Writers consume the broker's `writers` stream, which the Rules Engine feeds through its
+  `save_senml` and `save_json` outputs. A message is stored because a rule selected it, not merely
+  because it was published. Both editions support this path: Community Edition is limited to one
+  rule per deployment, while Enterprise Edition has no rule-count limit. Without a matching storage
+  rule, the writers can start and report healthy but persist nothing. Subscribing a writer directly
+  to the `m` stream (all channel traffic) is not supported today; see [Storage
+  Architecture](/dev-guide/storage-architecture#what-feeds-the-writers).
+</Callout>
 
 ### **TimescaleDB Writer**
 
@@ -69,6 +86,11 @@ consumer.ConsumeBlocking(ctx, messages)
 ```
 
 ## Notifiers
+
+<Callout type="warn" title="Not currently wired up">
+  Nothing in the current codebase imports this package outside of itself — it is not part of any
+  running service. Kept below for reference only; do not treat it as a supported feature.
+</Callout>
 
 Notifiers are responsible for sending real-time alerts or notifications when specific conditions are met. They ensure that critical messages reach users or systems promptly.
 
@@ -114,6 +136,12 @@ notifier.Notify("1234", []string{"5678"}, message)
 ```
 
 ## Subscriptions API
+
+<Callout type="warn" title="Not currently wired up">
+  Part of the same unused `consumers/notifiers` package — `consumers/notifiers/api/transport.go`
+  exists but isn't mounted by any running service, so these endpoints are not actually reachable
+  today.
+</Callout>
 
 The Subscriptions API in Magistrala allows users to manage subscriptions, enabling selective notifications based on specific topics.
 

@@ -13,6 +13,13 @@ keywords:
 image: /img/mg-preview.png
 ---
 
+<Callout type="warn">
+This page describes the previous JWT/Google-OIDC authentication model issued directly by
+`magistrala.auth`. That service is gone — authentication now goes through **Atom**, and
+day-to-day API access uses Atom-issued bearer tokens or Personal Access Tokens (PATs). See
+[API](/dev-guide/api) for the current sign-in/token flow and [Personal Access Tokens](/user-guide/pats)
+for PATs. The content below is kept for historical reference only.
+</Callout>
 
 ## User authentication
 
@@ -190,7 +197,7 @@ In most of the cases, HTTPS, WSS, MQTTS or secure CoAP are secure enough. Howeve
 AUTH=x509 docker-compose -f docker/docker-compose.yml up -d
 ```
 
-Mutual authentication includes client-side certificates. Certificates can be generated using the simple script provided in the [SSL Makefile][ssl-makefile]. In order to create a valid certificate, you need to create Magistrala client using the process described in the [provisioning section][provision]. After that, you need to fetch created client secret. Client secret will be used to create x.509 certificate for the corresponding client. To create a certificate, execute the following commands:
+Mutual authentication includes client-side certificates. Certificates can be generated using the simple script provided in the [SSL Makefile][ssl-makefile]. In order to create a valid certificate, you need to create Magistrala client using the process described in the provisioning section. After that, you need to fetch created client secret. Client secret will be used to create x.509 certificate for the corresponding client. To create a certificate, execute the following commands:
 
 ```bash
 cd docker/ssl
@@ -305,10 +312,9 @@ mosquitto_sub -I <client_name> -u <client_id> -P <client_secret> --cafile docker
 ```
 
 [jwt]: https://jwt.io/
-[messaging]: /docs/dev-guide/dev-tools/messaging
+[messaging]: /dev-guide/dev-tools/messaging
 [rf5280]: https://tools.ietf.org/html/rfc5280
 [ssl-makefile]: https://github.com/absmach/magistrala/blob/main/docker/ssl/Makefile
-[provision]: /docs/dev-guide/services/provision
 [openssl]: https://www.openssl.org/
 [vault]: https://www.vaultproject.io/
 [oidc]: https://openid.net/connect/

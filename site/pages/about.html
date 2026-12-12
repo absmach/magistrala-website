@@ -1,0 +1,159 @@
+<main id="main">
+  <section class="hx hx-page is-dark">
+    <div class="container hx-narrow">
+      <span class="eyebrow">{{mark}} About</span>
+      <h1>Built by people who run <em>connected systems.</em></h1>
+      <p class="hx-lead">Magistrala is made by Abstract Machines, an engineering company with roots in telecom infrastructure and network protocols. We build the platform we want to operate ourselves — and we keep every line of it open.</p>
+      <div class="hero-actions is-center">
+        <a class="button button-accent" href="mailto:info@absmach.eu">Talk to the team {{icon:arrow-right}}</a>
+        <a class="button button-ghost-dark" href="{{company}}" rel="noopener">absmach.eu {{icon:arrow-up-right}}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ STORY -->
+  <section class="section">
+    <div class="container about-story">
+      <div class="reveal">
+        <span class="eyebrow">{{mark}} Why Magistrala exists</span>
+        <h2 class="about-h">IoT projects fail in the glue, not in the devices.</h2>
+        <div class="glue">{{art:glue}}</div>
+      </div>
+      <div class="about-prose reveal">
+        <p>Most connected systems grow sideways. A team starts with an MQTT broker, adds a database, a rules service and a dashboard tool, then writes the code that holds them together — and a separate security model for each one.</p>
+        <p>We started Magistrala in 2015 to replace that glue with one coherent platform. In 2026 we rebuilt its foundations on two components of our own: <a href="https://fluxmq.absmach.eu/">FluxMQ</a> for messaging and <a href="/security/#atom">Atom</a> for identity and access. The result is one model for devices, people, data and permissions, from a single edge box to a cluster.</p>
+        <p>It has run in production at <a href="/community/#production">Intel, Ericsson, Target and Nokia</a>, and it has been Apache 2.0 from the first commit.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================= ABSTRACT MACHINES -->
+  <section class="section is-pale" id="abstract-machines">
+    <div class="container">
+      <div class="am reveal">
+        <div class="am-brand">
+          <span class="am-mark" aria-hidden="true"><svg viewBox="0 0 200 150"><polygon points="39.23 31.07 17.09 89.57 28.39 89.57 43.94 47.34 70.49 119.27 82.08 119.27 48.7 31.07 39.23 31.07"/><polygon points="165.43 30.6 165.43 42.48 164.85 80.15 164.85 118.81 175.87 118.81 175.87 30.6 165.43 30.6"/><polygon points="133.22 101.91 103.43 30.6 90.74 30.6 90.74 89.57 101.76 89.57 101.76 79.88 101.34 52.8 129.21 118.81 137.29 118.81 151.28 85.67 140.04 85.67 133.22 101.91"/></svg></span>
+          <img class="am-word" src="/about/abstract-machines.png" alt="Abstract Machines" width="639" height="77" loading="lazy" />
+          <p class="am-meta">Engineering company · Paris, France</p>
+          <div class="am-links">
+            <a class="button" href="{{company}}" rel="noopener">absmach.eu {{icon:arrow-up-right}}</a>
+            <a class="button button-outline" href="{{company}}/research/" rel="noopener">Research {{icon:arrow-up-right}}</a>
+          </div>
+        </div>
+        <div class="am-copy">
+          <span class="eyebrow">{{mark}} The company behind Magistrala</span>
+          <h2>Abstract Machines builds and maintains <span>every layer of the stack.</span></h2>
+          <p>Abstract Machines is an engineering company with roots in telecom infrastructure, network protocols and distributed systems. We started Magistrala, wrote FluxMQ and Atom, and keep all three open source under Apache 2.0.</p>
+          <p>The same team works on European research into secure, distributed infrastructure, and offers the commercial side for teams in production: managed hosting, SLAs, architecture reviews and support.</p>
+        </div>
+      </div>
+
+      <div class="am-history reveal">
+        <div class="am-history-h"><span class="eyebrow">{{mark}} Our track record</span><h3>Built in the open since 2015.</h3><a class="link-arrow" href="/community/#history">Full history {{icon:arrow-right}}</a></div>
+        <ol class="tl" aria-label="Project history"><li style="--i:0"><time>2015</time><i class="tl-dot" aria-hidden="true"></i><b>First commit</b><span>An open-source IoT platform on GitHub, Apache 2.0 from day one.</span></li><li style="--i:1"><time>2018</time><i class="tl-dot" aria-hidden="true"></i><b>First release</b><span>0.1.0, the first tagged release of the microservice platform.</span></li><li style="--i:2"><time>2026</time><b>v1.0.0 LTS</b><span>Long-term support on FluxMQ and Atom, with the full UI.</span></li></ol>
+      </div>
+
+      <div class="values">
+        <article class="value reveal"><span class="value-ic">{{icon:radio}}</span><h3>Carrier-grade discipline</h3><p>Wire-level protocol rigor, clean failover, strict security boundaries, and systems designed to run unattended for years.</p></article>
+        <article class="value reveal"><span class="value-ic">{{icon:globe}}</span><h3>Cloud to edge</h3><p>Deployments that span constrained gateways in the field and clustered Kubernetes in the data center, under one model.</p></article>
+        <article class="value reveal"><span class="value-ic">{{icon:git-pull-request}}</span><h3>Infrastructure in the open</h3><p>Core infrastructure should not be a black box. Everything we build is Apache 2.0, so you can read it, run it anywhere and extend it.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================== RESEARCH -->
+  <section class="section" id="research">
+    <div class="container">
+      <div class="section-head is-split reveal">
+        <div>
+          <span class="eyebrow">{{mark}} Research &amp; Europe</span>
+          <h2>Working on what comes <span>after today's networks.</span></h2>
+          <p>Abstract Machines takes part in EU-funded research on 6G, confidential computing and edge orchestration, alongside operators, vendors and universities. What we learn there feeds back into the platform.</p>
+        </div>
+        <a class="link-arrow" href="{{company}}/research/" rel="noopener">All research {{icon:arrow-up-right}}</a>
+      </div>
+
+      <div class="rs">
+        <a class="rs-member reveal" href="https://6g-ia.eu/sme/" rel="noopener">
+          <div class="rs-logo"><img src="/about/6g-ia-member.png" alt="6G SNS Industry Association member" width="600" height="140" loading="lazy" /></div>
+          <div>
+            <h3>Member of the 6G-IA</h3>
+            <p>Abstract Machines is a member of the 6G Smart Networks and Services Industry Association, the industry voice of Europe's 6G research partnership with the European Commission.</p>
+            <span class="link-arrow">Membership directory {{icon:arrow-up-right}}</span>
+          </div>
+        </a>
+
+        <article class="rs-project reveal">
+          <div class="rs-logo"><img src="/about/elastic.png" alt="ELASTIC" width="429" height="96" loading="lazy" /></div>
+          <div class="rs-tags"><span class="is-live">Ongoing</span><span>2024–2027</span><span>Horizon Europe</span></div>
+          <h3>ELASTIC</h3>
+          <p>Portable, secure service orchestration for 6G with WebAssembly, serverless and edge computing. We lead the work on lightweight orchestration and on execution on constrained devices, and contribute distributed access control.</p>
+          <div class="rs-links"><a href="https://elasticproject.eu/" rel="noopener">Project site {{icon:arrow-up-right}}</a><a href="https://cordis.europa.eu/project/id/101139067" rel="noopener">Grant 101139067 {{icon:arrow-up-right}}</a><a href="{{company}}/research/elastic/" rel="noopener">Our role {{icon:arrow-up-right}}</a></div>
+        </article>
+
+        <article class="rs-project reveal">
+          <div class="rs-logo"><img src="/about/confidential6g.png" alt="CONFIDENTIAL6G" width="164" height="192" loading="lazy" /></div>
+          <div class="rs-tags"><span>Completed</span><span>2023–2025</span><span>Horizon Europe</span></div>
+          <h3>CONFIDENTIAL6G</h3>
+          <p>Confidential computing, post-quantum cryptography and privacy-preserving communication for 6G. Abstract Machines was the project's technical manager and worked on secure IoT and confidential computing at the edge.</p>
+          <div class="rs-links"><a href="https://confidential6g.eu/" rel="noopener">Project site {{icon:arrow-up-right}}</a><a href="https://cordis.europa.eu/project/id/101096435" rel="noopener">Grant 101096435 {{icon:arrow-up-right}}</a><a href="{{company}}/research/confidential6g/" rel="noopener">Our role {{icon:arrow-up-right}}</a></div>
+        </article>
+      </div>
+
+      <div class="rs-eu reveal"><svg class="eu-flag" viewBox="0 0 60 40" role="img" aria-label="Flag of the European Union"><rect width="60" height="40" fill="#039"/><g fill="#fc0"><polygon points="30.00,4.44 30.50,5.98 32.11,5.98 30.81,6.93 31.31,8.46 30.00,7.52 28.69,8.46 29.19,6.93 27.89,5.98 29.50,5.98"/><polygon points="36.67,6.23 37.17,7.77 38.78,7.77 37.47,8.72 37.97,10.25 36.67,9.30 35.36,10.25 35.86,8.72 34.55,7.77 36.17,7.77"/><polygon points="41.55,11.11 42.05,12.65 43.66,12.65 42.35,13.60 42.85,15.13 41.55,14.18 40.24,15.13 40.74,13.60 39.43,12.65 41.05,12.65"/><polygon points="43.33,17.78 43.83,19.31 45.45,19.31 44.14,20.26 44.64,21.80 43.33,20.85 42.03,21.80 42.53,20.26 41.22,19.31 42.83,19.31"/><polygon points="41.55,24.44 42.05,25.98 43.66,25.98 42.35,26.93 42.85,28.46 41.55,27.52 40.24,28.46 40.74,26.93 39.43,25.98 41.05,25.98"/><polygon points="36.67,29.32 37.17,30.86 38.78,30.86 37.47,31.81 37.97,33.34 36.67,32.40 35.36,33.34 35.86,31.81 34.55,30.86 36.17,30.86"/><polygon points="30.00,31.11 30.50,32.65 32.11,32.65 30.81,33.60 31.31,35.13 30.00,34.18 28.69,35.13 29.19,33.60 27.89,32.65 29.50,32.65"/><polygon points="23.33,29.32 23.83,30.86 25.45,30.86 24.14,31.81 24.64,33.34 23.33,32.40 22.03,33.34 22.53,31.81 21.22,30.86 22.83,30.86"/><polygon points="18.45,24.44 18.95,25.98 20.57,25.98 19.26,26.93 19.76,28.46 18.45,27.52 17.15,28.46 17.65,26.93 16.34,25.98 17.95,25.98"/><polygon points="16.67,17.78 17.17,19.31 18.78,19.31 17.47,20.26 17.97,21.80 16.67,20.85 15.36,21.80 15.86,20.26 14.55,19.31 16.17,19.31"/><polygon points="18.45,11.11 18.95,12.65 20.57,12.65 19.26,13.60 19.76,15.13 18.45,14.18 17.15,15.13 17.65,13.60 16.34,12.65 17.95,12.65"/><polygon points="23.33,6.23 23.83,7.77 25.45,7.77 24.14,8.72 24.64,10.25 23.33,9.30 22.03,10.25 22.53,8.72 21.22,7.77 22.83,7.77"/></g></svg><div><strong>Funded by the European Union</strong><span>ELASTIC and CONFIDENTIAL6G are funded by the European Union's Horizon Europe programme through the Smart Networks and Services Joint Undertaking. Views and opinions expressed are those of the authors only and do not necessarily reflect those of the European Union or the SNS JU.</span></div></div>
+    </div>
+  </section>
+
+  <!-- ========================================================= ECOSYSTEM -->
+  <section class="section is-pale" id="stack">
+    <div class="container stk">
+      <div class="stk-copy reveal">
+        <span class="eyebrow">{{mark}} The stack</span>
+        <h2>Three open-source projects, <span>one platform.</span></h2>
+        <p>Magistrala is the platform you operate. Underneath, FluxMQ moves every message and Atom answers every access question. Each one stands on its own, and each is Apache 2.0.</p>
+        <ul class="stk-facts">
+          <li><b>3</b><span>projects, one team</span></li>
+          <li><b>Go + Rust</b><span>where each fits best</span></li>
+          <li><b>Apache 2.0</b><span>all of it, from day one</span></li>
+        </ul>
+      </div>
+      <div class="stk-art reveal">
+        <a class="stk-top" href="/platform/">
+          <span class="stk-head"><span class="eco-mark" aria-hidden="true"><i></i><i></i><i></i></span><strong>Magistrala</strong><em>the IoT platform</em>{{icon:arrow-right}}</span>
+          <span class="stk-chips"><i>Devices</i><i>Channels</i><i>Rules</i><i>Alarms</i><i>Reports</i><i>Dashboards</i><i>Solution Packs</i></span>
+        </a>
+        <div class="stk-wires" aria-hidden="true">
+          <span class="stk-wire"><i></i><small>messages</small></span>
+          <span class="stk-wire is-up"><i></i><small>every request checked</small></span>
+        </div>
+        <div class="stk-base">
+          <a class="stk-card" href="https://fluxmq.absmach.eu/" rel="noopener">
+            <span class="stk-head"><span class="eco-ic">{{icon:network}}</span><strong>FluxMQ</strong><em>Go</em>{{icon:arrow-up-right}}</span>
+            <span class="stk-desc">Multi-protocol broker with clustering and durable streams.</span>
+            <span class="stk-chips"><i>MQTT</i><i>AMQP</i><i>CoAP</i><i>WebSocket</i><i>HTTP</i></span>
+          </a>
+          <a class="stk-card" href="https://github.com/absmach/atom" rel="noopener">
+            <span class="stk-head"><span class="eco-ic">{{icon:shield-check}}</span><strong>Atom</strong><em>Rust</em>{{icon:arrow-up-right}}</span>
+            <span class="stk-desc">Identity, authorization and PKI: the system of record.</span>
+            <span class="stk-chips"><i>Identity</i><i>RBAC + ABAC</i><i>X.509</i><i>Audit</i></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== WORK WITH US -->
+  <section class="section is-tight">
+    <div class="container">
+      <div class="cta">
+        <span class="eyebrow">{{mark}} Work with us</span>
+        <h2>Running Magistrala in production?</h2>
+        <p>Abstract Machines offers managed hosting, SLAs, architecture reviews and commercial support. Or just tell us what you are building.</p>
+        <div class="hero-actions">
+          <a class="button button-accent" href="mailto:info@absmach.eu">Contact our team {{icon:arrow-right}}</a>
+          <a class="button button-ghost-dark" href="{{company}}/blog/?category=magistrala" rel="noopener">Read the blog {{icon:arrow-up-right}}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

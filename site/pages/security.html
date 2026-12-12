@@ -1,0 +1,191 @@
+<main id="main">
+  <section class="hx hx-page is-dark sx-hero">
+    <div class="container hx-grid">
+      <div class="hx-copy">
+        <span class="eyebrow">{{mark}} Security</span>
+        <h1>Zero trust, <em>from the device to the dashboard.</em></h1>
+        <p class="hx-lead">Every connection is encrypted, every client proves who it is, and every action is checked against policy at the moment it happens — whether it comes from a sensor, a person, a service or an AI agent.</p>
+        <div class="hero-actions">
+          <a class="button button-accent" href="#atom">Meet Atom {{icon:arrow-right}}</a>
+          <a class="button button-ghost-dark" href="/docs/dev-guide/authorization/">Authorization docs</a>
+        </div>
+      </div>
+      <div class="sx-pass reveal" role="img" aria-label="Two requests are checked. A water meter's publish is encrypted, its certificate is verified and its role allows it, so it is delivered. An operator's attempt to delete a device is encrypted and authenticated, but denied by policy.">
+        <div class="sx-ghost"></div><div class="sx-ghost is-2"></div>
+        <article class="sx-req is-a">
+          <header><span class="sx-av">{{icon:cpu}}</span><div><strong>water-meter-001</strong><span>device · MQTT</span></div><time>09:41:07</time></header>
+          <p class="sx-act"><b>publish</b><i>→</i><span>channel · raw-telemetry</span></p>
+          <code class="sx-body">{"flow": 41.2, "pressure": 3.8}</code>
+          <div class="sx-stamps">
+            <span class="sx-stamp" style="--r:-7deg;--d:1.4s">{{icon:lock}}<b>Encrypted</b><small>mutual TLS</small></span>
+            <span class="sx-stamp" style="--r:4deg;--d:2.5s">{{icon:id-card}}<b>Verified</b><small>certificate = identity</small></span>
+            <span class="sx-stamp" style="--r:-3deg;--d:3.6s">{{icon:shield-check}}<b>Allowed</b><small>publisher · North district</small></span>
+          </div>
+        </article>
+        <article class="sx-req is-b">
+          <header><span class="sx-av">{{icon:users}}</span><div><strong>alice</strong><span>operator · web console</span></div><time>09:41:12</time></header>
+          <p class="sx-act"><b>delete</b><i>→</i><span>device · meter-114</span></p>
+          <code class="sx-body">DELETE /devices/meter-114</code>
+          <div class="sx-stamps">
+            <span class="sx-stamp" style="--r:-7deg;--d:7.4s">{{icon:lock}}<b>Encrypted</b><small>HTTPS</small></span>
+            <span class="sx-stamp" style="--r:4deg;--d:8.5s">{{icon:id-card}}<b>Verified</b><small>signed-in session</small></span>
+            <span class="sx-stamp is-deny" style="--r:-3deg;--d:9.6s">{{icon:shield-alert}}<b>Denied</b><small>operators can't delete devices</small></span>
+          </div>
+        </article>
+        <p class="sx-legend"><span>Encrypted</span><i>→</i><span>Authenticated by Atom</span><i>→</i><span>Authorized by Atom</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================= ATOM -->
+  <section class="section" id="atom">
+    <div class="container">
+      <div class="atom-intro">
+        <div class="reveal">
+          <span class="eyebrow">{{mark}} Meet Atom</span>
+          <h2 class="atom-h">The part of Magistrala that decides who is who, and who may do what.</h2>
+          <p>Atom is an open-source identity, authorization and certificate service from Abstract Machines: one Rust binary on PostgreSQL or SQLite. Magistrala does not keep its own user table or permission checks. Every workspace, user, device, channel, group, role and policy lives in Atom, and every other part of the platform asks Atom before it acts.</p>
+          <p>Because it is a separate project with its own API, the same rules protect the web console, the REST APIs, the message broker and even AI agents — and you can audit or replace it like any other component.</p>
+          <ul class="sx-jobs">
+            <li>{{icon:id-card}}<b>Identity</b><span>people, devices, services, workloads</span></li>
+            <li>{{icon:shield-check}}<b>Authorization</b><span>RBAC + ABAC, deny overrides allow</span></li>
+            <li>{{icon:file-key}}<b>Certificates</b><span>X.509 PKI, OCSP, EST, HSM</span></li>
+            <li>{{icon:scroll-text}}<b>Audit</b><span>every change recorded and streamed</span></li>
+          </ul>
+          <div class="hero-actions">
+            <a class="button" href="https://github.com/absmach/atom">Atom on GitHub {{icon:arrow-up-right}}</a>
+            <a class="button button-outline" href="/docs/dev-guide/authorization/">How Magistrala uses it</a>
+          </div>
+        </div>
+        <div class="sx-hub reveal">{{art:atom-hub}}</div>
+      </div>
+      <div class="map reveal">
+        <div class="map-head">
+          <h3>Your words on top, <span>Atom's model underneath.</span></h3>
+          <p>You work with workspaces, users, devices, channels and groups. Atom stores each one in its own general model, so the same checks protect all of them.</p>
+        </div>
+        <div class="map-panel">
+          <div class="mp-labels" aria-hidden="true"><span>In Magistrala</span><span>In Atom</span></div>
+          <div class="mp" style="--d:0.0s"><b>Workspace</b><span class="mp-line"><i></i></span><code>tenant</code><p>isolation boundary for one organization, project or environment</p></div><div class="mp" style="--d:1.2s"><b>User</b><span class="mp-line"><i></i></span><code>entity · human</code><p>a person who signs in to the console or API</p></div><div class="mp" style="--d:2.4s"><b>Device</b><span class="mp-line"><i></i></span><code>entity · device</code><p>a sensor, machine or application that sends and receives data</p></div><div class="mp" style="--d:3.6s"><b>Channel</b><span class="mp-line"><i></i></span><code>resource · channel</code><p>a message path devices publish or subscribe to</p></div><div class="mp" style="--d:4.8s"><b>Group</b><span class="mp-line"><i></i></span><code>group</code><p>a collection of users, devices, channels or other groups, nested</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== CAPABILITIES -->
+  <section class="section is-pale">
+    <div class="container frows">
+      <div class="frow" id="tenancy">
+        <div class="frow-copy reveal">
+          <span class="eyebrow">{{mark}} Multi-tenancy &amp; hierarchies</span>
+          <h3>Grant once. Access follows the hierarchy.</h3>
+          <p>Workspaces isolate customers, sites or environments, each with its own members, roles, devices, channels and data. Inside a workspace, groups nest into parents and children — regions, plants, lines, fleets — and a role granted on a group can reach everything below it.</p>
+          <ul class="checks"><li>{{icon:check}}Workspaces, members, invitations and custom roles</li><li>{{icon:check}}Nested groups with parents and children</li><li>{{icon:check}}Role scopes for a group's objects, its child groups, or everything below</li><li>{{icon:check}}Removing a device from a group removes the access it inherited</li></ul>
+          <a class="link-arrow" href="/docs/user-guide/workspace-management/introduction/">Workspace management {{icon:arrow-right}}</a>
+        </div>
+        <div class="frow-visual reveal">
+          <div class="tree sx-tree" role="img" aria-label="A role for the field-ops team is granted on the Distribution network group. North and South district inherit it; Quality monitoring, a sibling group, stays out of reach.">
+            <div class="tree-node is-root"><span class="tree-ic">{{icon:building-2}}</span><div><strong>Northbank Water</strong><span>workspace · 3 members · 2 custom roles</span></div></div>
+            <ul>
+              <li>
+                <div class="tree-node is-grant sx-grant"><span class="tree-ic">{{icon:folder-tree}}</span><div><strong>Distribution network</strong><span>group</span></div><span class="tree-role">field-ops · <em>operator</em></span></div>
+                <ul>
+                  <li class="sx-flow" style="--d:1.6s"><div class="tree-node is-inherit sx-inh"><span class="tree-ic">{{icon:folder-tree}}</span><div><strong>North district</strong><span>group · 1,204 meters</span></div><span class="tree-tag">inherited</span></div></li>
+                  <li class="sx-flow" style="--d:2.2s"><div class="tree-node is-inherit sx-inh"><span class="tree-ic">{{icon:folder-tree}}</span><div><strong>South district</strong><span>group · 968 meters</span></div><span class="tree-tag">inherited</span></div></li>
+                </ul>
+              </li>
+              <li><div class="tree-node sx-none"><span class="tree-ic">{{icon:folder-tree}}</span><div><strong>Quality monitoring</strong><span>group · 24 sensors</span></div><span class="tree-tag is-none">no access</span></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="frow is-flip" id="identity">
+        <div class="frow-copy reveal">
+          <span class="eyebrow">{{mark}} Identity &amp; tokens</span>
+          <h3>Revoke a role, and the very next request is denied.</h3>
+          <p>Atom signs identity tokens with ES256 and publishes its keys at a standard JWKS endpoint, so any service can verify them; signing keys rotate without downtime. Tokens say who you are, never what you may do — permissions are checked online, so there is nothing to wait out. For scripts, pipelines and integrations, personal access tokens are limited to specific entities and operations and expire on schedule.</p>
+          <ul class="checks"><li>{{icon:check}}Password, device key, access token, OAuth/OIDC and certificate sign-in</li><li>{{icon:check}}ES256 JWTs, JWKS and zero-downtime key rotation</li><li>{{icon:check}}Scoped, expiring personal access tokens</li><li>{{icon:check}}An MCP server, so AI agents get scoped access too</li></ul>
+          <a class="link-arrow" href="/docs/user-guide/pats/">Access tokens guide {{icon:arrow-right}}</a>
+        </div>
+        <div class="frow-visual reveal">
+          <div class="sx-acl" role="img" aria-label="Atom checks alice's requests: as an operator she may subscribe, publish and view, but not delete or manage roles. An admin revokes her role, and on the next check every request is denied.">
+            <div class="sx-acl-who"><span class="sx-av">{{icon:users}}</span><div><strong>alice</strong><span>field-ops team</span></div><span class="sx-role"><em>operator</em> on North district</span></div>
+            <ul><li style="--d:0.60s"><span class="sx-op">subscribe</span><code>channel · flow</code><span class="sx-v"><b class="p1 y">✓ allow</b><b class="p2 n">✕ deny</b></span></li><li style="--d:1.05s"><span class="sx-op">publish</span><code>channel · commands</code><span class="sx-v"><b class="p1 y">✓ allow</b><b class="p2 n">✕ deny</b></span></li><li style="--d:1.50s"><span class="sx-op">view</span><code>device · meter-114</code><span class="sx-v"><b class="p1 y">✓ allow</b><b class="p2 n">✕ deny</b></span></li><li style="--d:1.95s"><span class="sx-op">delete</span><code>device · meter-114</code><span class="sx-v"><b class="p1 n">✕ deny</b><b class="p2 n">✕ deny</b></span></li><li style="--d:2.40s"><span class="sx-op">manage roles</span><code>group · North district</code><span class="sx-v"><b class="p1 n">✕ deny</b><b class="p2 n">✕ deny</b></span></li></ul>
+            <div class="sx-acl-foot"><span class="sx-pass1">{{icon:shield-check}}Checked by Atom on every request</span><span class="sx-pass2">{{icon:refresh-cw}}Role revoked by an admin · same token, every request now denied</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="frow" id="pki">
+        <div class="frow-copy reveal">
+          <span class="eyebrow">{{mark}} Managed PKI</span>
+          <h3>Certificates for every device, without a spreadsheet.</h3>
+          <p>Atom runs the certificate authority: it issues, renews and revokes X.509 certificates, publishes CRLs, answers OCSP and enrolls devices over EST (RFC 7030). CA keys stay encrypted in the database or, for production, live as non-exportable keys in a PKCS#11 HSM.</p>
+          <ul class="checks"><li>{{icon:check}}Issuance, renewal, revocation, CRL and OCSP</li><li>{{icon:check}}EST enrollment for fleets</li><li>{{icon:check}}PKCS#11 HSM support for CA keys</li><li>{{icon:check}}Certificates bound to identities: an MQTT client's certificate must match the identity it signs in as</li></ul>
+          <a class="link-arrow" href="/docs/dev-guide/certs/">Certificates guide {{icon:arrow-right}}</a>
+        </div>
+        <div class="frow-visual reveal">
+          <div class="sx-pki" role="img" aria-label="A device certificate's life: enrolled over EST, issued, renewed automatically before it expires, then revoked, at which point the device's MQTT connection is rejected.">
+            <ol class="sx-life"><li class="w-0-12"><i></i><b>Enroll</b><span>EST · RFC 7030</span></li><li class="w-2-12"><i></i><b>Issue</b><span>signed by your CA</span></li><li class="w-55-12"><i></i><b>Renew</b><span>before expiry</span></li><li class="w-9-12"><i></i><b>Revoke</b><span>CRL + OCSP</span></li><span class="sx-life-bar"><span></span></span></ol>
+            <div class="cert">
+              <div class="cert-head"><span class="cert-ic">{{icon:badge-check}}</span><div><strong>water-meter-001</strong><span>X.509 · client authentication</span></div>
+                <span class="sx-badges"><b class="w-0-2 is-wait">issuing…</b><b class="w-2-55 ok">valid</b><b class="w-55-9 ok">renewed</b><b class="w-9-12 is-bad">revoked</b></span></div>
+              <dl>
+                <div><dt>Issuer</dt><dd>Northbank Devices CA</dd></div>
+                <div><dt>Serial</dt><dd class="sx-swap"><span class="w-0-55">4F:A2:19:C0:7E</span><span class="w-55-12">9C:17:B3:52:0D</span></dd></div>
+                <div><dt>Expires</dt><dd class="sx-swap"><span class="w-0-55">2027-03-01</span><span class="w-55-12">2027-09-01</span></dd></div>
+                <div><dt>CA key</dt><dd>PKCS#11 HSM · non-exportable</dd></div>
+                <div><dt>OCSP</dt><dd class="sx-swap"><span class="w-0-9">good</span><span class="w-9-12 is-bad">revoked</span></dd></div>
+              </dl>
+              <div class="sx-conn"><span class="w-0-2"><i class="is-wait"></i>MQTT · waiting for a certificate</span><span class="w-2-9"><i></i>MQTT · connected over mutual TLS</span><span class="w-9-12 is-bad"><i></i>MQTT · handshake rejected: certificate revoked</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================== MATRIX -->
+  <section class="section is-dark" id="protocols">
+    <div class="container">
+      <div class="section-head is-split reveal">
+        <div>
+          <span class="eyebrow">{{mark}} Every transport</span>
+          <h2>Same checks, <span>whatever the protocol.</span></h2>
+          <p>FluxMQ enforces encryption, identity and permissions per listener and per protocol, and stamps every published message with the identity of the connection that sent it.</p>
+        </div>
+        <a class="link-arrow" href="https://www.absmach.eu/fluxmq/security/">FluxMQ security {{icon:arrow-up-right}}</a>
+      </div>
+      <div class="lanes reveal" role="table" aria-label="Security controls per transport">
+        <div class="lanes-head"><span>Transport</span><span>Encrypted</span><span>Who is connecting</span><span>What is checked</span></div>
+        <ol><li class="lane" style="--d:0.0s"><strong>MQTT 3.1.1 / 5.0</strong><span style="--k:0">{{icon:lock}}TLS · mutual TLS</span><span style="--k:1">{{icon:id-card}}Atom · certificate bound to identity</span><span style="--k:2">{{icon:shield-check}}publish + subscribe</span><i class="lane-dot"></i></li><li class="lane" style="--d:0.9s"><strong>WebSocket</strong><span style="--k:0">{{icon:lock}}WSS · mutual TLS</span><span style="--k:1">{{icon:id-card}}Atom · certificate bound to identity</span><span style="--k:2">{{icon:shield-check}}publish + subscribe</span><i class="lane-dot"></i></li><li class="lane" style="--d:1.8s"><strong>HTTP</strong><span style="--k:0">{{icon:lock}}HTTPS · mutual TLS</span><span style="--k:1">{{icon:id-card}}Atom</span><span style="--k:2">{{icon:shield-check}}publish</span><i class="lane-dot"></i></li><li class="lane" style="--d:2.7s"><strong>CoAP</strong><span style="--k:0">{{icon:lock}}DTLS · mutual DTLS</span><span style="--k:1">{{icon:id-card}}Atom</span><span style="--k:2">{{icon:shield-check}}publish + observe</span><i class="lane-dot"></i></li><li class="lane" style="--d:3.6s"><strong>AMQP 1.0 / 0.9.1</strong><span style="--k:0">{{icon:lock}}TLS · mutual TLS</span><span style="--k:1">{{icon:id-card}}Atom · services by SPIFFE ID</span><span style="--k:2">{{icon:shield-check}}publish + subscribe</span><i class="lane-dot"></i></li><li class="lane" style="--d:4.5s"><strong>Between brokers</strong><span style="--k:0">{{icon:lock}}mutual TLS gRPC</span><span style="--k:1">{{icon:id-card}}cluster peer certificates</span><span style="--k:2">{{icon:shield-check}}cluster traffic only</span><i class="lane-dot"></i></li></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================= SAFE -->
+  <section class="section is-pale" id="defaults">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">{{mark}} Safe by default</span>
+        <h2>The details that usually get skipped.</h2>
+      </div>
+      <ul class="safe2"><li class="reveal"><figure>{{art:safe-keys}}</figure><strong>Zero-downtime key rotation</strong><p>Atom signs tokens with ES256 and publishes its keys over JWKS. On rotation the new key signs at once and the previous one keeps verifying, so nobody is logged out.</p></li><li class="reveal"><figure>{{art:safe-sandbox}}</figure><strong>Sandboxed rules</strong><p>Go and Lua rules run in restricted interpreters by default. Unrestricted mode is an explicit choice per rule, and operators can forbid it.</p></li><li class="reveal"><figure>{{art:safe-trust}}</figure><strong>Messages you can trust</strong><p>Clients can't forge broker-owned properties: they are stripped on the way in, and every message carries its verified client and protocol.</p></li><li class="reveal"><figure>{{art:safe-audit}}</figure><strong>Audit trail</strong><p>Every identity and policy change is persisted with who made it, and published through a transactional outbox you can stream.</p></li><li class="reveal"><figure>{{art:safe-rate}}</figure><strong>Rate limits</strong><p>Connection and message limits in the broker, request limits in Atom: one noisy client can't hurt everyone else.</p></li><li class="reveal"><figure>{{art:safe-own}}</figure><strong>Your keys, your data</strong><p>Self-hosted on your infrastructure, with your certificate authority and database. Apache 2.0 code you can read and audit.</p></li></ul>
+    </div>
+  </section>
+
+  <section class="section is-tight">
+    <div class="container">
+      <div class="cta">
+        <span class="eyebrow">{{mark}} Responsible disclosure</span>
+        <h2>Found a vulnerability?</h2>
+        <p>Please report it privately through GitHub rather than in a public issue. We'll work with you on a fix and credit you when it ships.</p>
+        <div class="hero-actions">
+          <a class="button button-accent" href="{{repo}}/security">Report privately {{icon:arrow-up-right}}</a>
+          <a class="button button-ghost-dark" href="https://www.absmach.eu/docs/atom/">Atom documentation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

@@ -2,14 +2,13 @@
   "title": "CLI",
   "pages": [
     "introduction-to-cli",
+    "workspaces-cli",
+    "devices-cli",
     "users-cli",
-    "domains-cli",
-    "groups-cli",
+    "gateways-cli",
+    "devicetypes-cli",
     "channels-cli",
-    "clients-cli",
-    "messages-cli",
-    "provision-cli",
-    "boostrap-cli",
-    "consumers-cli"
+    "groups-cli",
+    "authz-cli"
   ]
 }

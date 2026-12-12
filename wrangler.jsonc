@@ -1,21 +1,11 @@
 {
-  "$schema": "./node_modules/wrangler/config-schema.json",
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "magistrala-website",
-  "main": "./src/index.ts",
-  "compatibility_date": "2026-02-24",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-  "observability": {
-    "enabled": true
-  },
+  "compatibility_date": "2026-12-01",
+  // Fully static site: Cloudflare serves dist/ directly, no Worker code.
   "assets": {
-    "directory": "./out",
-    "binding": "MG_WEBSITE_ASSETS"
-  },
-  "vars": {
-    "TEAM_CONTACT_EMAIL": "info@absmach.eu",
-    "MAIL_FROM_EMAIL": "noreply@absmach.eu",
-    "SMTP_HOST": "ssl0.ovh.net",
-    "SMTP_PORT": "465",
-    "SMTP_SECURE": "true"
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
   }
 }

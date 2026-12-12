@@ -1,0 +1,87 @@
+<main id="main">
+  <section class="hx hx-page is-dark">
+    <div class="container hx-narrow">
+      <span class="eyebrow">{{mark}} Community</span>
+      <h1>Built in the open <em>since 2015.</em></h1>
+      <p class="hx-lead">Magistrala has been developed in public since 2015. Every line is Apache 2.0 — there is no closed edition — and it gets better every time someone files an issue, answers a question or opens a pull request.</p>
+      <div class="hero-actions is-center">
+        <a class="button button-accent" href="{{repo}}">{{github}} Star on GitHub · {{stars}}</a>
+        <a class="button button-ghost-dark" href="{{matrix}}">Chat on Matrix</a>
+      </div>
+    </div>
+    <div class="container hx-stats">
+      <div><strong>2015</strong><span>First commit</span></div>
+      <div><strong data-count="40" data-suffix="+">40+</strong><span>Releases</span></div>
+      <div><strong>{{stars}}</strong><span>GitHub stars</span></div>
+      <div><strong data-count="{{deployments}}">{{deployments}}</strong><span>Deployments</span></div>
+    </div>
+  </section>
+
+  <!-- ======================================================= GET INVOLVED -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">{{mark}} Get involved</span>
+        <h2>Every contribution counts — <span>code, docs, issues and ideas.</span></h2>
+      </div>
+      <div class="involve">
+        <a class="involve-card reveal" href="{{repo}}/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22"><span class="deploy-ic">{{icon:sprout}}</span><strong>Good first issues</strong><p>Small, well-scoped tasks picked out for new contributors.</p>{{icon:arrow-up-right}}</a>
+        <a class="involve-card reveal" href="{{repo}}/blob/main/CONTRIBUTING.md"><span class="deploy-ic">{{icon:git-pull-request}}</span><strong>Contribution guide</strong><p>How we work: branches, commit messages, reviews and tests.</p>{{icon:arrow-up-right}}</a>
+        <a class="involve-card reveal" href="{{repo}}/discussions"><span class="deploy-ic">{{icon:messages-square}}</span><strong>Discussions</strong><p>Questions, ideas and show-and-tell, answered by maintainers and users.</p>{{icon:arrow-up-right}}</a>
+        <a class="involve-card reveal" href="{{matrix}}"><span class="deploy-ic">{{icon:radio}}</span><strong>Matrix chat</strong><p>Real-time conversation with the people who build Magistrala.</p>{{icon:arrow-up-right}}</a>
+        <a class="involve-card reveal" href="{{repo}}/issues/new/choose"><span class="deploy-ic">{{icon:alert-triangle}}</span><strong>Report a bug</strong><p>Found something broken? Tell us what you ran and what you saw.</p>{{icon:arrow-up-right}}</a>
+        <a class="involve-card reveal" href="https://github.com/absmach/magistrala-website"><span class="deploy-ic">{{icon:book-open}}</span><strong>Improve the docs</strong><p>Every docs page has an “Edit this page” link. Fixes are always welcome.</p>{{icon:arrow-up-right}}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= HISTORY -->
+  <section class="section is-pale" id="history">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">{{mark}} History</span>
+        <h2>{{years-word}} years, <span>one open repository.</span></h2>
+      </div>
+      <ol class="timeline">
+        <li class="reveal"><time class="mono">Jul 2015</time><strong>First commit</strong><p>The project starts as an open-source IoT platform on GitHub.</p></li>
+        <li class="reveal"><time class="mono">Mar 2018</time><strong>0.1.0</strong><p>The first tagged release of the microservice platform.</p></li>
+        <li class="reveal"><time class="mono">Oct 2023</time><strong>The name Magistrala</strong><p>Formerly Mainflux: same code, same people, a broader scope.</p></li>
+        <li class="reveal"><time class="mono">Sep 2026</time><strong>v1.0.0 LTS</strong><p>Long-term support on FluxMQ and Atom, with the full UI.</p></li>
+        <li class="reveal is-now"><time class="mono">Today</time><strong>Every line open source</strong><p>Rules, alarms, reports, dashboards and Solution Packs — all Apache 2.0.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ====================================================== IN PRODUCTION -->
+  <section class="section" id="production">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">{{mark}} In production</span>
+        <h2>Trusted where it matters.</h2>
+        <p>Magistrala runs on the edge and in the cloud for some of the largest names in industry.</p>
+      </div>
+      <div class="stories">
+        <article class="story reveal"><div class="story-logo"><img src="/logos/intel.png" alt="Intel" loading="lazy" /></div><p>Magistrala powers real-time metering on the edge for Intel, integrated with EdgeX Foundry under the Linux Foundation.</p><a class="link-arrow" href="https://github.com/intel/Middleware-Metering" rel="noopener">View the project {{icon:arrow-up-right}}</a></article>
+        <article class="story reveal"><div class="story-logo"><img src="/logos/ericsson.png" alt="Ericsson" loading="lazy" /></div><p>Ericsson uses Magistrala for orchestration of IoT slices through edge and cloud microservice platforms.</p><a class="link-arrow" href="https://www.researchgate.net/publication/334265054_Enabling_the_Orchestration_of_IoT_Slices_through_Edge_and_Cloud_Microservice_Platforms" rel="noopener">Read the paper {{icon:arrow-up-right}}</a></article>
+        <article class="story reveal"><div class="story-logo"><img src="/logos/target.png" alt="Target" loading="lazy" /></div><p>Target uses Magistrala as the substrate of its IoT platform, deployed in the cloud and on the edge within its stores.</p><a class="link-arrow" href="https://youtu.be/VenSmkpzC8w?t=1988" rel="noopener">Watch the talk {{icon:arrow-up-right}}</a></article>
+        <article class="story reveal"><div class="story-logo"><img src="/logos/nokia.png" alt="Nokia" loading="lazy" /></div><p>Nokia's Data Marketplace uses Magistrala to connect real-time MQTT data streams, enabling secure data sharing and monetization.</p><a class="link-arrow" href="https://www.nokia.com/networks/data-marketplace/" rel="noopener">Learn more {{icon:arrow-up-right}}</a></article>
+      </div>
+      <ul class="logo-grid reveal" aria-label="Partners and users"><li><img src="/partners/target.png" alt="Target" loading="lazy" /></li><li><img src="/partners/greennet.png" alt="Greennet" loading="lazy" /></li><li><img src="/logos/nokia.png" alt="Nokia" loading="lazy" /></li><li><img src="/logos/ericsson.png" alt="Ericsson" loading="lazy" /></li><li><img src="/logos/intel.png" alt="Intel" loading="lazy" /></li><li><img src="/partners/eu.png" alt="European Commission" loading="lazy" /></li><li><img src="/partners/telefonica.png" alt="Telefónica" loading="lazy" /></li><li><img src="/partners/tue.png" alt="TU Eindhoven" loading="lazy" /></li><li><img src="/partners/tno.png" alt="TNO" loading="lazy" /></li><li><img src="/partners/parc.png" alt="PARC" loading="lazy" /></li><li><img src="/partners/vtt.png" alt="VTT" loading="lazy" /></li><li><img src="/partners/etf.png" alt="ETF" loading="lazy" /></li><li><img src="/partners/fujitsu.png" alt="Fujitsu" loading="lazy" /></li></ul>
+    </div>
+  </section>
+
+  <section class="section is-tight">
+    <div class="container">
+      <div class="cta">
+        <span class="eyebrow">{{mark}} Join us</span>
+        <h2>Let’s build the best IoT platform in the world.</h2>
+        <p>Star the repository, pick an issue, or just tell us what you are building.</p>
+        <div class="hero-actions">
+          <a class="button button-accent" href="{{repo}}">{{github}} Go to GitHub {{icon:arrow-up-right}}</a>
+          <a class="button button-ghost-dark" href="/get-started/">Run it first</a>
+        </div>
+        <p class="cta-aside">Magistrala is maintained by <a href="{{company}}">Abstract Machines</a>, who also offer managed hosting, SLAs and commercial support.</p>
+      </div>
+    </div>
+  </section>
+</main>

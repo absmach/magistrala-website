@@ -1,0 +1,244 @@
+<main id="main">
+  <section class="hx hx-page is-dark">
+    <div class="container hx-grid">
+      <div class="hx-copy">
+        <span class="eyebrow">{{mark}} Platform</span>
+        <h1>A coherent system, <em>not a mess of integrations.</em></h1>
+        <p class="hx-lead">IoT systems involve brokers, databases, rule engines and custom services. Magistrala doesn’t pretend those pieces disappear — it gives them one consistent model for identity, access control, messaging and observability.</p>
+        <div class="hero-actions">
+          <a class="button button-accent" href="/get-started/">Get started {{icon:arrow-right}}</a>
+          <a class="button button-ghost-dark" href="#architecture">See the architecture</a>
+        </div>
+      </div>
+      <figure class="mx reveal">
+          <svg viewBox="0 0 560 420" role="img" aria-label="Six separate tools for messaging, identity, rules, storage, dashboards and alarms, each with its own security model and glue code between them, reorganise around one Magistrala core.">
+            <g class="mx-mess"><path d="M104 52 C 200 40, 180 180, 300 172"/><path d="M104 52 C 330 10, 520 120, 464 248"/><path d="M454 70 C 300 110, 60 120, 94 258"/><path d="M300 172 C 380 260, 150 260, 254 342"/><path d="M94 258 C 250 300, 330 190, 464 248"/><path d="M454 70 C 540 200, 400 360, 254 342"/><path d="M104 52 C 0 120, 10 200, 94 258"/><text x="182" y="110">adapter</text><text x="300" y="22">bridge</text><text x="150" y="150">custom auth</text><text x="292" y="262">cron sync</text><text x="330" y="232">webhook</text><text x="470" y="300">glue code</text><text x="14" y="150">export job</text></g>
+            <g class="mx-order"><path d="M88 84 C 88 130, 240 130, 240 168"/><path d="M280 84 L 280 168"/><path d="M472 84 C 472 130, 320 130, 320 168"/><path d="M88 316 C 88 270, 240 270, 240 232"/><path d="M280 316 L 280 232"/><path d="M472 316 C 472 270, 320 270, 320 232"/></g>
+            <g class="mx-core"><rect x="200" y="168" width="160" height="64" rx="14"/><text x="280" y="196">Magistrala</text><text class="s" x="280" y="215">one identity · one model</text></g>
+            <g class="mx-n" style="--mx:40px;--my:30px;--mr:-5deg;--ox:24px;--oy:40px"><rect width="128" height="44" rx="10"/><use href="#i-network" x="13" y="13" width="18" height="18"/><text x="40" y="27">Messaging</text><g class="mx-key"><circle cx="124" cy="4" r="10"/><use href="#i-key-round" x="118" y="-2" width="12" height="12"/></g></g><g class="mx-n" style="--mx:390px;--my:48px;--mr:4deg;--ox:216px;--oy:40px"><rect width="128" height="44" rx="10"/><use href="#i-shield-check" x="13" y="13" width="18" height="18"/><text x="40" y="27">Identity</text><g class="mx-key"><circle cx="124" cy="4" r="10"/><use href="#i-key-round" x="118" y="-2" width="12" height="12"/></g></g><g class="mx-n" style="--mx:236px;--my:150px;--mr:-3deg;--ox:408px;--oy:40px"><rect width="128" height="44" rx="10"/><use href="#i-git-branch" x="13" y="13" width="18" height="18"/><text x="40" y="27">Rules</text><g class="mx-key"><circle cx="124" cy="4" r="10"/><use href="#i-key-round" x="118" y="-2" width="12" height="12"/></g></g><g class="mx-n" style="--mx:30px;--my:236px;--mr:3deg;--ox:24px;--oy:316px"><rect width="128" height="44" rx="10"/><use href="#i-database" x="13" y="13" width="18" height="18"/><text x="40" y="27">Storage</text><g class="mx-key"><circle cx="124" cy="4" r="10"/><use href="#i-key-round" x="118" y="-2" width="12" height="12"/></g></g><g class="mx-n" style="--mx:400px;--my:226px;--mr:-4deg;--ox:216px;--oy:316px"><rect width="128" height="44" rx="10"/><use href="#i-layout-dashboard" x="13" y="13" width="18" height="18"/><text x="40" y="27">Dashboards</text><g class="mx-key"><circle cx="124" cy="4" r="10"/><use href="#i-key-round" x="118" y="-2" width="12" height="12"/></g></g><g class="mx-n" style="--mx:190px;--my:320px;--mr:5deg;--ox:408px;--oy:316px"><rect width="128" height="44" rx="10"/><use href="#i-bell" x="13" y="13" width="18" height="18"/><text x="40" y="27">Alarms</text><g class="mx-key"><circle cx="124" cy="4" r="10"/><use href="#i-key-round" x="118" y="-2" width="12" height="12"/></g></g>
+            <text class="mx-cap is-a" x="280" y="410">6 tools · 6 security models · glue in between</text>
+            <text class="mx-cap is-b" x="280" y="410">One model for identity, access, messaging and data</text>
+          </svg>
+        </figure>
+    </div>
+  </section>
+
+  <!-- ========================================================= CONCEPTS -->
+  <section class="section" id="concepts">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">{{mark}} The model</span>
+        <h2>Five ideas <span>you already know.</span></h2>
+        <p>No new vocabulary to learn before you start. Keep it simple — connect devices, send messages, store data — or go deeper with policies, pipelines and automation on the same model.</p>
+      </div>
+      <ol class="concepts">
+        <li class="reveal"><span class="concept-ic">{{icon:users}}</span><strong>Users</strong><p>People and services, with roles in workspaces and groups.</p></li>
+        <li class="reveal"><span class="concept-ic">{{icon:cpu}}</span><strong>Devices</strong><p>Anything that sends or receives data, each with its own credentials.</p></li>
+        <li class="reveal"><span class="concept-ic">{{icon:network}}</span><strong>Channels</strong><p>Where messages flow — and the unit you grant access to.</p></li>
+        <li class="reveal"><span class="concept-ic">{{icon:messages-square}}</span><strong>Messages</strong><p>Events on a channel, over any protocol, in SenML or JSON.</p></li>
+        <li class="reveal"><span class="concept-ic">{{icon:shield-check}}</span><strong>Policies</strong><p>Who may publish, subscribe, read or manage what.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================================================== ARCHITECTURE -->
+  <section class="section is-pale" id="architecture">
+    <div class="container">
+      <div class="section-head is-split reveal">
+        <div>
+          <span class="eyebrow">{{mark}} Architecture</span>
+          <h2>Built on FluxMQ and Atom.</h2>
+          <p>FluxMQ carries every message and event stream. Atom owns identity and authorization. Everything else — adapters, rules, alarms, reports, storage and the UI — is a service around them that you can scale, replace or leave out.</p>
+        </div>
+        <a class="link-arrow" href="/docs/dev-guide/architecture/">Architecture docs {{icon:arrow-right}}</a>
+      </div>
+      <div class="arch2 reveal" role="img" aria-label="Magistrala architecture in five layers: clients, a reverse-proxy gateway, the core of FluxMQ and Atom, application services, and persistence.">
+        <div class="al"><span class="al-k">Clients</span><div class="al-row is-3">
+          <div class="an"><span class="an-ic">{{icon:users}}</span><div><strong>Operators &amp; apps</strong><span>Web UI · CLI · SDKs — HTTPS</span></div></div>
+          <div class="an"><span class="an-ic">{{icon:workflow}}</span><div><strong>Integrations</strong><span>services · automations — HTTP · AMQP</span></div></div>
+          <div class="an"><span class="an-ic">{{icon:cpu}}</span><div><strong>Devices &amp; gateways</strong><span>sensors · edge nodes — MQTT · WS · HTTP · CoAP</span></div></div>
+        </div></div>
+        <div class="al"><span class="al-k">Gateway</span><div class="al-row">
+          <div class="an is-bar"><span class="an-ic">{{icon:lock}}</span><div><strong>Reverse proxy</strong><span>terminates TLS and routes HTTPS, MQTT(S), WebSocket and AMQP to the services behind it</span></div></div>
+        </div></div>
+        <div class="al is-core"><span class="al-k">Core</span><div class="al-row is-core">
+          <div class="an is-ink is-flux"><span class="an-ic">{{icon:network}}</span><div><strong>FluxMQ</strong><span>clustered broker that scales out node by node · MQTT, CoAP, HTTP, WebSocket, AMQP · durable streams</span><div class="an-streams"><code>m</code><i>→</i><code>writers</code><code>alarms</code></div></div></div>
+          <div class="an is-bridge"><span class="an-ic">{{icon:key-round}}</span><div><strong>Auth bridge</strong><span>broker callouts to Atom</span></div></div>
+          <div class="an is-ink is-atom"><span class="an-ic">{{icon:shield-check}}</span><div><strong>Atom</strong><span>identity · RBAC/ABAC · PKI · audit — system of record, own PostgreSQL</span></div></div>
+        </div></div>
+        <div class="al"><span class="al-k">Services</span><div class="al-row is-6">
+          <div class="an is-svc"><span class="an-ic">{{icon:layout-dashboard}}</span><div><strong>UI + backend</strong><span>console, images, metadata</span></div><b class="an-auth" title="Validates Atom-issued tokens on every request">{{icon:shield-check}}Atom</b></div>
+          <div class="an is-svc"><span class="an-ic">{{icon:git-branch}}</span><div><strong>Rules Engine</strong><span>consumes m, emits writers · alarms</span></div><b class="an-auth" title="Validates Atom-issued tokens on every request">{{icon:shield-check}}Atom</b></div>
+          <div class="an is-svc"><span class="an-ic">{{icon:bell}}</span><div><strong>Alarms</strong><span>alarm lifecycle</span></div><b class="an-auth" title="Validates Atom-issued tokens on every request">{{icon:shield-check}}Atom</b></div>
+          <div class="an is-svc"><span class="an-ic">{{icon:file-bar-chart}}</span><div><strong>Reports</strong><span>scheduled PDF by email</span></div><b class="an-auth" title="Validates Atom-issued tokens on every request">{{icon:shield-check}}Atom</b></div>
+          <div class="an is-svc"><span class="an-ic">{{icon:database}}</span><div><strong>Timescale Writer</strong><span>stores messages</span></div></div>
+          <div class="an is-svc"><span class="an-ic">{{icon:search}}</span><div><strong>Timescale Reader</strong><span>HTTP · gRPC queries</span></div><b class="an-auth" title="Validates Atom-issued tokens on every request">{{icon:shield-check}}Atom</b></div>
+        </div></div>
+        <div class="al"><span class="al-k">Storage</span><div class="al-row is-3">
+          <div class="an"><span class="an-ic">{{icon:database}}</span><div><strong>PostgreSQL</strong><span>one database per service</span></div></div>
+          <div class="an"><span class="an-ic">{{icon:line-chart}}</span><div><strong>TimescaleDB</strong><span>message history</span></div></div>
+          <div class="an"><span class="an-ic">{{icon:boxes}}</span><div><strong>SeaweedFS</strong><span>images and files (S3)</span></div></div>
+        </div></div>
+        <p class="arch2-foot">{{icon:git-merge}} Every service exports OpenTelemetry traces to Jaeger. <a href="/docs/dev-guide/architecture/">Read the architecture docs {{icon:arrow-right}}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== CAPABILITIES -->
+  <section class="section">
+    <div class="container frows">
+      <div class="frow" id="connectivity">
+        <div class="frow-copy reveal">
+          <span class="eyebrow">{{mark}} Connectivity</span>
+          <h3>Every protocol is a first-class citizen.</h3>
+          <p>MQTT, CoAP, HTTP, WebSocket and AMQP each keep their own semantics — no forced abstraction. FluxMQ speaks all of them natively, in one broker built for both messaging and durable event streams, and every protocol uses the same credentials, topics and access checks.</p>
+          <ul class="checks"><li>{{icon:check}}MQTT v3 and v5, CoAP, HTTP, WebSocket and AMQP 1.0</li><li>{{icon:check}}One topic scheme and one authorization check for every protocol</li><li>{{icon:check}}TLS and mutual TLS everywhere, sized for constrained devices</li><li>{{icon:check}}MQTT QoS 0, 1 and 2, persistent sessions, retained messages, wills and shared subscriptions</li></ul>
+          <a class="link-arrow" href="/docs/user-guide/messaging/">Messaging guide {{icon:arrow-right}}</a>
+        </div>
+        <div class="frow-visual reveal">
+<!--@protocols-->
+        </div>
+      </div>
+      <div class="frow is-flip" id="access">
+        <div class="frow-copy reveal">
+          <span class="eyebrow">{{mark}} Identity &amp; access</span>
+          <h3>Security is part of the model, not an add-on.</h3>
+          <p>Atom, Magistrala's open-source identity and authorization service, is the system of record for workspaces, users, devices, channels, groups, roles and policies. It issues the tokens every service validates and answers every permission check at runtime.</p>
+          <ul class="checks"><li>{{icon:check}}Multi-tenant workspaces, groups and organizational hierarchies</li><li>{{icon:check}}Fine-grained RBAC and ABAC down to a single channel</li><li>{{icon:check}}X.509 mTLS, JWT, and scoped, revocable personal access tokens</li></ul>
+          <a class="link-arrow" href="/docs/dev-guide/authorization/">Authorization guide {{icon:arrow-right}}</a>
+        </div>
+        <div class="frow-visual reveal">
+          <div class="rbac">
+              <div class="rbac-row">
+                <div class="rbac-card"><span class="eyebrow">{{mark}} Subject</span><strong>alice@acme.io</strong><ul><li>group: field-ops</li><li>workspace: acme-water</li></ul></div>
+                <div class="rbac-card"><span class="eyebrow">{{mark}} Role</span><strong>operator</strong><ul><li class="is-on">read</li><li class="is-on">publish</li><li class="is-on">alarm.ack</li><li>delete</li><li>manage_role</li></ul></div>
+                <div class="rbac-card"><span class="eyebrow">{{mark}} Resource</span><strong>channel · zone-7</strong><ul><li>group: north-district</li><li>4,812 devices</li></ul></div>
+              </div>
+              <div class="rbac-check"><span>$ magistrala-cli authz check alice publish --object-kind channel --object-id zone-7</span><span class="ok">✓ allowed</span></div>
+            </div>
+        </div>
+      </div>
+      <div class="frow" id="devices">
+        <div class="frow-copy reveal">
+          <span class="eyebrow">{{mark}} Devices &amp; channels</span>
+          <h3>A small model you already understand.</h3>
+          <p>Devices publish and subscribe on channels. Groups organize them, workspaces isolate them, and policies decide who may do what. Provision devices one at a time, in bulk from a CSV, or automatically with bootstrap when they first come online.</p>
+          <ul class="checks"><li>{{icon:check}}Device provisioning, bulk import and lifecycle management</li><li>{{icon:check}}Device types with attributes, commands and versions</li><li>{{icon:check}}Bootstrap and gateways for edge fleets</li></ul>
+          <a class="link-arrow" href="/docs/user-guide/device-management/introduction/">Device management {{icon:arrow-right}}</a>
+        </div>
+        <div class="frow-visual reveal">
+          <div class="fleet" aria-label="Devices from the Smart Water Metering pack">
+            <div class="fleet-head"><strong>Devices</strong><span>Northbank Water · 5 enabled</span></div>
+            <ul>
+              <li><span class="fleet-ic">{{icon:droplets}}</span><b>Water Meter</b><code>raw-telemetry</code><i>enabled</i></li>
+              <li><span class="fleet-ic">{{icon:gauge}}</span><b>Pressure Sensor</b><code>raw-telemetry</code><i>enabled</i></li>
+              <li><span class="fleet-ic">{{icon:thermometer}}</span><b>Water Quality Sensor</b><code>raw-telemetry</code><i>enabled</i></li>
+              <li><span class="fleet-ic">{{icon:zap}}</span><b>Pump Controller</b><code>raw-telemetry</code><i>enabled</i></li>
+              <li><span class="fleet-ic">{{icon:layers}}</span><b>Tank Level Sensor</b><code>raw-telemetry</code><i>enabled</i></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="frow is-flip" id="automation">
+        <div class="frow-copy reveal">
+          <span class="eyebrow">{{mark}} Processing &amp; automation</span>
+          <h3>React to data the moment it arrives.</h3>
+          <p>The Rules Engine subscribes to channels, runs your logic and routes the result: to storage, to another channel, to an alarm, an email or an external system. Write logic visually, in Lua or in Go, and schedule rules, reports and actions in time.</p>
+          <ul class="checks"><li>{{icon:check}}Visual rule editor with Lua and Go nodes</li><li>{{icon:check}}Alarms with severity, assignment, acknowledgement and resolution</li><li>{{icon:check}}Scheduled reports as PDF or email, scheduled actions</li></ul>
+          <a class="link-arrow" href="/docs/user-guide/rules-engine/overview/">Rules Engine guide {{icon:arrow-right}}</a>
+        </div>
+        <div class="frow-visual reveal">
+          {{shot:z-rules|Rule canvas: a channel subscriber feeds a Go script|is-solo}}
+        </div>
+      </div>
+      <div class="frow" id="ui">
+        <div class="frow-copy reveal">
+          <span class="eyebrow">{{mark}} Web UI</span>
+          <h3>Operate everything from one console.</h3>
+          <p>Manage workspaces, devices, channels, rules, alarms and reports in the browser. Build dashboards with charts, gauges, maps, tables and controls; install a Solution Pack in one step; put your own logo, colors and links on it.</p>
+          <ul class="checks"><li>{{icon:check}}Drag-and-drop dashboards and reusable templates</li><li>{{icon:check}}Solution Packs for water, energy, agriculture, oil &amp; gas and more</li><li>{{icon:check}}White-labeling for your brand</li></ul>
+          <a class="link-arrow" href="/docs/user-guide/dashboards/introduction/">Dashboards guide {{icon:arrow-right}}</a>
+        </div>
+        <div class="frow-visual reveal">
+          <div class="stack">{{shot:dash-map|Network map dashboard with metered devices placed on a city map|is-solo}}{{shot:z-gauge|Average network pressure gauge|is-over}}</div>
+        </div>
+      </div>
+      <div class="frow is-flip" id="observability">
+        <div class="frow-copy reveal">
+          <span class="eyebrow">{{mark}} Observability</span>
+          <h3>See what the system is doing.</h3>
+          <p>Every service exposes metrics and traces, and every change is recorded. When something goes wrong at 2 AM you can follow a message from the device to the database.</p>
+          <ul class="checks"><li>{{icon:check}}Prometheus metrics and OpenTelemetry tracing</li><li>{{icon:check}}Audit logs for all platform activity</li><li>{{icon:check}}Platform events as a consumable stream</li></ul>
+          <a class="link-arrow" href="/docs/dev-guide/dev-tools/tracing/">Tracing guide {{icon:arrow-right}}</a>
+        </div>
+        <div class="frow-visual reveal">
+          <div class="obs">{{art:observe}}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= OPERATIONS -->
+  <section class="section is-pale" id="operations">
+    <div class="container">
+      <div class="ops">
+        <div class="ops-copy reveal">
+          <span class="eyebrow">{{mark}} Cloud-native operations</span>
+          <h2>Scales out. Stays up. <span>Runs anywhere.</span></h2>
+          <p>Every service is a container with health checks, metrics and traces. Upgrade, scale out or lose a machine without taking the platform down.</p>
+          <dl class="ops-caps">
+            <div><dt>{{icon:package}}Kubernetes-ready</dt><dd>Images for every service, liveness and readiness probes, config through the environment.</dd></div>
+            <div><dt>{{icon:server}}Horizontal scale</dt><dd>Stateless replicas, a broker that clusters node by node, a database per service.</dd></div>
+            <div><dt>{{icon:refresh-cw}}High availability</dt><dd>Session takeover across nodes, handover on shutdown, Atom replicas on PostgreSQL.</dd></div>
+            <div><dt>{{icon:badge-check}}Delivery guarantees</dt><dd>MQTT QoS 0, 1 and 2, persistent sessions, durable queues with acknowledgements.</dd></div>
+          </dl>
+        </div>
+        <div class="ops-art reveal">{{art:cluster}}</div>
+      </div>
+      <div class="path">
+        <p class="path-k reveal">Start small. Grow without changing platforms.</p>
+        <ol class="path-steps">
+          <li class="reveal"><a href="/get-started/"><figure>{{art:deploy-compose}}</figure><span class="path-n">01</span><strong>One box</strong><p>The whole stack with Docker Compose. Evaluation, development, small sites.</p><span class="link-arrow">Get started {{icon:arrow-right}}</span></a></li>
+          <li class="reveal"><a href="/docs/dev-guide/architecture/"><figure>{{art:deploy-k8s}}</figure><span class="path-n">02</span><strong>Kubernetes</strong><p>Stateless services scale out as replicas; FluxMQ runs as a cluster.</p><span class="link-arrow">Architecture {{icon:arrow-right}}</span></a></li>
+          <li class="reveal"><a href="/docs/dev-guide/edge/"><figure>{{art:deploy-edge}}</figure><span class="path-n">03</span><strong>Edge</strong><p>Gateways and the edge agent close to the machines, with bootstrap for whole fleets.</p><span class="link-arrow">Edge guide {{icon:arrow-right}}</span></a></li>
+          <li class="reveal"><a href="/docs/dev-guide/storage-architecture/"><figure>{{art:deploy-hybrid}}</figure><span class="path-n">04</span><strong>Hybrid</strong><p>Edge sites feeding a central cluster, on any cloud or your own data center.</p><span class="link-arrow">Storage &amp; scaling {{icon:arrow-right}}</span></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= DEVELOPERS -->
+  <section class="section">
+    <div class="container run">
+      <div class="run-copy reveal">
+        <span class="eyebrow">{{mark}} For developers</span>
+        <h2>APIs, a CLI and SDKs <span>that stay out of your way.</span></h2>
+        <p>Everything in the UI is an API call you can script. The command-line client manages workspaces, devices, channels, groups and permissions from a terminal or a CI job.</p>
+        <div class="hero-actions">
+          <a class="button" href="/docs/dev-guide/api/">API reference {{icon:arrow-right}}</a>
+          <a class="button button-outline" href="/docs/dev-guide/cli/introduction-to-cli/">CLI guide</a>
+        </div>
+      </div>
+      <div class="term reveal">
+        <div class="term-bar"><span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-tab" aria-selected="true">cli</span><button type="button" class="term-copy" data-copy>{{icon:copy}}<span>Copy</span></button></div>
+        <pre><code><span class="prompt">$ </span><span class="t-cmd">make</span> cli
+<span class="prompt">$ </span><span class="t-cmd">TOKEN</span>=$(./build/cli login admin 12345678 | jq -r .token)
+<span class="prompt">$ </span>./build/cli <span class="t-flag">--token</span> <span class="t-str">"$TOKEN"</span> workspaces list</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section is-tight">
+    <div class="container">
+      <div class="cta">
+        <span class="eyebrow">{{mark}} Apache 2.0</span>
+        <h2>See it running in five minutes.</h2>
+        <p>Three commands bring up the full platform with the UI on your own machine.</p>
+        <div class="hero-actions">
+          <a class="button button-accent" href="/get-started/">Get started {{icon:arrow-right}}</a>
+          <a class="button button-ghost-dark" href="/solutions/">Browse Solution Packs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

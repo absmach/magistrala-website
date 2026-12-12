@@ -1,18 +1,11 @@
 {
   "title": "Services",
   "pages": [
-    "auth",
-    "users",
-    "clients",
-    "channels",
+    "bootstrap",
     "consumers",
     "readers",
-    "provision",
-    "bootstrap",
     "alarms",
     "reports",
-    "rules-engine",
-    "journal",
-    "notifications"
+    "rules-engine"
   ]
 }
