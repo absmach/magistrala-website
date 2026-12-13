@@ -8459,3 +8459,36 @@ html[data-theme="dark"] .mtree-n b {
   transform-origin: bottom;
   transition: transform .8s cubic-bezier(.3, .8, .3, 1);
 }
+
+/* HOME hero: a quiet caption under each column says what it is; it lights with its headline phrase */
+.fx-step {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  fill: var(--faint);
+  animation: hp-step 9s calc(var(--p) * 3s - 9s) infinite both;
+}
+.fx-step .k {
+  font-weight: 600;
+  fill: var(--faint);
+  animation: hp-step-k 9s calc(var(--p) * 3s - 9s) infinite both;
+}
+@keyframes hp-step {
+  0%, 29% { fill: var(--ink); }
+  34%, 100% { fill: var(--faint); }
+}
+@keyframes hp-step-k {
+  0%, 29% { fill: var(--accent); }
+  34%, 100% { fill: var(--faint); }
+}
+.hero2-stats {
+  margin-top: 40px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-step,
+  .fx-step .k {
+    animation: none;
+  }
+  .fx-step {
+    fill: var(--muted);
+  }
+}
