@@ -1,21 +1,77 @@
 <!doctype html>
-<!-- Source for dist/assets/og-image.png. Render at 1200x630 against a local preview:
-     brave --headless --window-size=1200,630 --screenshot=site/static/assets/og-image.png http://127.0.0.1:3000/og-card.html
-     (copy this file into dist/ first). -->
+<!-- Source for site/static/assets/og-image.png (the 1200x630 link-preview card).
+     Build the site, copy this file into dist/, serve dist/ and render it:
+       cp scripts/og-card.html dist/ && python -m http.server -d dist 3000
+       brave --headless --hide-scrollbars --virtual-time-budget=3000 --window-size=1200,630 \
+             --screenshot=site/static/assets/og-image.png http://127.0.0.1:3000/og-card.html
+     Icons come from the site's sprite: the script below copies it in from /index.html. -->
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="/styles.css">
 <style>
-  html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#050d1c}
-  .og{position:relative;width:1200px;height:630px;padding:72px 80px;box-sizing:border-box;color:#dfe6f3;isolation:isolate}
-  .og::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:56px 56px}
-  .og::after{content:"";position:absolute;z-index:-1;width:900px;height:900px;right:-300px;top:-380px;background:radial-gradient(circle,#22d3b933 0%,#1b6bff18 40%,transparent 68%)}
-  .og img{height:44px;width:auto}
-  .og h1{margin-top:70px;font-size:92px;line-height:.98;letter-spacing:-.045em;color:#fff}
-  .og h1 em{font-style:normal;background:linear-gradient(92deg,#22d3b9,#7cc4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .og p{margin-top:30px;font-family:var(--mono);font-size:22px;letter-spacing:.06em;color:#8796b3}
-  .og p b{color:#22d3b9;font-weight:500}
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#fff}
+  .og{position:relative;width:1200px;height:630px;padding:64px 80px;box-sizing:border-box;color:var(--ink);isolation:isolate;font-family:var(--sans)}
+  .og::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#0b0c0f08 1px,transparent 1px),linear-gradient(90deg,#0b0c0f08 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(900px 520px at 70% 55%,#000 30%,transparent 80%);mask-image:radial-gradient(900px 520px at 70% 55%,#000 30%,transparent 80%)}
+  .og::after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(620px 420px at 82% 52%,#eef2ff 0%,#fff0 70%)}
+  .brand{height:38px;width:auto;display:block}
+  .kicker{margin-top:64px;font-size:22px;font-weight:500;color:var(--accent)}
+  h1{margin:16px 0 0;font-size:80px;font-weight:600;line-height:1.02;letter-spacing:-.055em}
+  h1 em{font-style:normal;color:var(--accent)}
+  .foot{position:absolute;left:80px;bottom:56px;font-family:var(--mono);font-size:19px;letter-spacing:.02em;color:var(--muted)}
+  .foot b{font-weight:500;color:var(--ink)}
+  .art{position:absolute;right:56px;top:118px;width:420px;height:420px}
+  .art .w{fill:none;stroke:var(--line-strong);stroke-width:1.6}
+  .art .p{fill:var(--accent);filter:drop-shadow(0 0 5px #2f5bffaa)}
+  .art .n{fill:#fff;stroke:var(--line-strong);filter:drop-shadow(0 8px 16px #0b0c0f14)}
+  .art .tile{fill:var(--pale)}
+  .art .out .tile{fill:var(--accent-soft)}
+  .art use{color:var(--ink)}
+  .art .out use{color:var(--accent)}
+  .art .core{fill:#fff;stroke:var(--accent-line);stroke-width:1.5;filter:drop-shadow(0 14px 30px #2f5bff2e)}
+  .art .halo{fill:none;stroke:var(--accent-line);stroke-dasharray:3 6}
 </style></head>
 <body><div class="og">
-  <img src="/assets/magistrala-wordmark-dark.svg" alt="">
-  <h1>IoT solutions<br><em>without complexity.</em></h1>
-  <p><b>OPEN SOURCE · APACHE 2.0</b> &nbsp; MQTT · CoAP · HTTP · WebSocket</p>
-</div></body></html>
+  <img class="brand" src="/assets/magistrala-wordmark.svg" alt="">
+  <p class="kicker">Open-source IoT platform</p>
+  <h1>Connect devices.<br>Control access.<br><em>Own your data.</em></h1>
+  <p class="foot"><b>Apache 2.0</b> · MQTT · CoAP · HTTP · WebSocket · AMQP</p>
+
+  <svg class="art" viewBox="0 0 420 420" aria-hidden="true">
+    <!-- wires: four sources into the core, the core out to three destinations -->
+    <path class="w" d="M66 50  C 140 50, 130 210, 182 210"/>
+    <path class="w" d="M66 160 C 130 160, 130 210, 182 210"/>
+    <path class="w" d="M66 260 C 130 260, 130 210, 182 210"/>
+    <path class="w" d="M66 370 C 140 370, 130 210, 182 210"/>
+    <path class="w" d="M238 210 C 290 210, 290 90, 354 90"/>
+    <path class="w" d="M238 210 C 290 210, 300 210, 354 210"/>
+    <path class="w" d="M238 210 C 290 210, 290 330, 354 330"/>
+    <circle class="p" r="4.5" cx="125.6" cy="111"/>
+    <circle class="p" r="4.5" cx="124.1" cy="238.7"/>
+    <circle class="p" r="4.5" cx="125.6" cy="309"/>
+    <circle class="p" r="4.5" cx="295.9" cy="141"/>
+    <circle class="p" r="4.5" cx="318" cy="210"/>
+
+    <circle class="halo" cx="210" cy="210" r="62"/>
+    <rect class="core" x="166" y="166" width="88" height="88" rx="22"/>
+    <image href="/assets/magistrala-mark.svg" x="180" y="180" width="60" height="60"/>
+
+    <g class="in">
+      <g transform="translate(14 24)"><rect class="n" width="52" height="52" rx="14"/><rect class="tile" x="8" y="8" width="36" height="36" rx="9"/><use href="#i-factory" x="16" y="16" width="20" height="20"/></g>
+      <g transform="translate(14 134)"><rect class="n" width="52" height="52" rx="14"/><rect class="tile" x="8" y="8" width="36" height="36" rx="9"/><use href="#i-truck" x="16" y="16" width="20" height="20"/></g>
+      <g transform="translate(14 234)"><rect class="n" width="52" height="52" rx="14"/><rect class="tile" x="8" y="8" width="36" height="36" rx="9"/><use href="#i-zap" x="16" y="16" width="20" height="20"/></g>
+      <g transform="translate(14 344)"><rect class="n" width="52" height="52" rx="14"/><rect class="tile" x="8" y="8" width="36" height="36" rx="9"/><use href="#i-building-2" x="16" y="16" width="20" height="20"/></g>
+    </g>
+    <g class="out">
+      <g transform="translate(354 64)"><rect class="n" width="52" height="52" rx="14"/><rect class="tile" x="8" y="8" width="36" height="36" rx="9"/><use href="#i-layout-dashboard" x="16" y="16" width="20" height="20"/></g>
+      <g transform="translate(354 184)"><rect class="n" width="52" height="52" rx="14"/><rect class="tile" x="8" y="8" width="36" height="36" rx="9"/><use href="#i-bell" x="16" y="16" width="20" height="20"/></g>
+      <g transform="translate(354 304)"><rect class="n" width="52" height="52" rx="14"/><rect class="tile" x="8" y="8" width="36" height="36" rx="9"/><use href="#i-database" x="16" y="16" width="20" height="20"/></g>
+    </g>
+  </svg>
+</div>
+<script>
+  // Borrow the icon sprite from the built home page so the card uses the site's own icons.
+  fetch("/index.html").then(r => r.text()).then(html => {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const sprite = doc.querySelector("svg symbol")?.closest("svg");
+    if (sprite) document.body.prepend(document.importNode(sprite, true));
+  });
+</script>
+</body></html>

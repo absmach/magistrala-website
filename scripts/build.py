@@ -138,8 +138,13 @@ def layout(
     <meta property="og:type" content="{og_type}" />
     <meta property="og:url" content="{canonical}" />
     <meta property="og:site_name" content="Magistrala" />
-    <meta property="og:image" content="{BASE_URL}/assets/og-image.png" />
+    <meta property="og:image" content="{BASE_URL}/assets/og-image.png?v=2" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Magistrala, the open-source IoT platform: connect devices, control access, own your data." />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="{BASE_URL}/assets/og-image.png?v=2" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
     <link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css?v={ASSET_VERSION}" />
